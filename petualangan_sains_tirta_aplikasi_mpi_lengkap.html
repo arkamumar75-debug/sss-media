@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Sains Tirta — Media Pembelajaran Interaktif IPAS Kelas 5 SD</title>
+  <!-- Google Fonts: Baloo 2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. VARIABEL DESAIN, AKSESIBILITAS (WCAG AA), & GAYA 3D GLOSSY
+       ========================================================================= */
+    :root {
+      --font-main: 'Baloo 2', cursive, sans-serif;
+      --font-scale: 1;
+      --bg-gradient: radial-gradient(circle at 15% 15%, #e0f7fa 0%, #e0f2fe 45%, #fef9c3 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --sky-main: #0284c7;
+      --sky-dark: #0369a1;
+      --emerald-main: #059669;
+      --emerald-dark: #047857;
+      --amber-main: #d97706;
+      --amber-dark: #b45309;
+      --purple-main: #7c3aed;
+      --purple-dark: #5b21b6;
+      --rose-main: #e11d48;
+      --rose-dark: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Fokus Keyboard Jelas (WCAG AA) */
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 4px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    /* Efek Kartu 3D Glossy */
+    .glossy-card {
+      background: var(--card-bg);
+      border: 3px solid #ffffff;
+      border-radius: 28px;
+      box-shadow:
+        0 14px 30px -6px rgba(14, 116, 144, 0.18),
+        inset 0 4px 8px rgba(255, 255, 255, 0.95);
+      padding: 1.5rem;
+    }
+
+    /* Tombol Besar 3D Glossy Ramah Sentuhan (Min. 56px) */
+    .btn-glossy {
+      min-height: 56px;
+      min-width: 56px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Highlight putih glossy bagian atas tombol */
+    .btn-glossy::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 8%;
+      width: 84%;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .btn-glossy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-glossy:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-glossy:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    .btn-sky { background: linear-gradient(180deg, #38bdf8 0%, var(--sky-main) 100%); color: #ffffff; box-shadow: 0 6px 0 var(--sky-dark), 0 10px 18px rgba(2, 132, 199, 0.25); }
+    .btn-emerald { background: linear-gradient(180deg, #34d399 0%, var(--emerald-main) 100%); color: #ffffff; box-shadow: 0 6px 0 var(--emerald-dark), 0 10px 18px rgba(5, 150, 105, 0.25); }
+    .btn-amber { background: linear-gradient(180deg, #fbbf24 0%, var(--amber-main) 100%); color: #ffffff; box-shadow: 0 6px 0 var(--amber-dark), 0 10px 18px rgba(217, 119, 6, 0.25); }
+    .btn-purple { background: linear-gradient(180deg, #a78bfa 0%, var(--purple-main) 100%); color: #ffffff; box-shadow: 0 6px 0 var(--purple-dark), 0 10px 18px rgba(124, 58, 237, 0.25); }
+    .btn-rose { background: linear-gradient(180deg, #fb7185 0%, var(--rose-main) 100%); color: #ffffff; box-shadow: 0 6px 0 var(--rose-dark), 0 10px 18px rgba(225, 29, 72, 0.25); }
+    .btn-light { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: #1e293b; box-shadow: 0 6px 0 #94a3b8, 0 8px 14px rgba(15, 23, 42, 0.1); }
+
+    /* Layout & Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Header / Topbar Navigasi */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid #bae6fd;
+      padding: 0.6rem 1rem;
+      box-shadow: 0 4px 16px rgba(14, 116, 144, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
+    .nav-btn.active { background: #0284c7; color: #ffffff; border-color: #0369a1; }
+
+    /* Tombol Speaker TTS */
+    .btn-tts {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 16px;
+      border: 2px solid #38bdf8;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-tts:hover { background: #bae6fd; }
+
+    /* Animasi Maskot & Lencana */
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.03); }
+    }
+    .anim-bounce { animation: mascotBounce 2.8s ease-in-out infinite; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade { animation: fadeSlideUp 0.35s ease-out forwards; }
+
+    @keyframes badgeSpin {
+      0% { transform: rotateY(0deg) scale(0.8); }
+      50% { transform: rotateY(180deg) scale(1.12); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    .anim-badge-spin { animation: badgeSpin 1.4s ease-out forwards; }
+
+    /* Grid Sistem Responsif */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+    /* Input Form Ramah Anak */
+    .input-kid {
+      width: 100%;
+      min-height: 56px;
+      padding: 0.75rem 1.1rem;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
+      font-family: var(--font-main);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .input-kid:focus { border-color: #0284c7; outline: none; }
+
+    /* Balon Dialog Typewriter */
+    .speech-bubble {
+      background: #ffffff;
+      border: 3px solid #7dd3fc;
+      border-radius: 24px;
+      padding: 1.25rem;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Bilah Progres 6 Tahap Pertemuan */
+    .stepper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .step-pill {
+      flex: 1;
+      min-width: 110px;
+      min-height: 48px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .step-pill.done { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .step-pill.current { background: #0284c7; border-color: #0369a1; color: #ffffff; transform: scale(1.03); }
+
+    /* Elemen Seret / Sentuh (Drag & Touch Sort / Match) */
+    .drag-item {
+      min-height: 56px;
+      padding: 0.75rem 1rem;
+      border-radius: 18px;
+      border: 3px solid #38bdf8;
+      background: #ffffff;
+      font-weight: 800;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.12);
+      touch-action: manipulation;
+    }
+    .drag-item.selected-touch {
+      background: #fef08a;
+      border-color: #d97706;
+      transform: scale(1.02);
+    }
+
+    .drop-zone {
+      min-height: 58px;
+      padding: 0.7rem 1rem;
+      border-radius: 18px;
+      border: 3px dashed #0284c7;
+      background: #f0f9ff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    /* Kanvas Konfeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Modal Notifikasi Pengganti alert() */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    /* Gaya Cetak Sertifikat & Laporan */
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .print-sheet {
+        border: 8px double #0284c7 !important;
+        box-shadow: none !important;
+        padding: 2rem !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== TOPBAR NAVIGASI UTAMA ==================== -->
+  <header class="topbar no-print" id="main-topbar" style="display:none;">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <button class="nav-btn" onclick="goBack()" aria-label="Tombol Kembali">⬅️ Kembali</button>
+        <button class="nav-btn" id="nav-peta" onclick="navigate('peta')" aria-label="Peta Petualangan">🗺️ Peta</button>
+        <button class="nav-btn" id="nav-profil" onclick="navigate('profil')" aria-label="Profil dan Lemari Lencana">🏅 Profil</button>
+        <button class="nav-btn" id="nav-laporan" onclick="navigate('laporan')" aria-label="Laporan Belajar">📊 Laporan</button>
+        <button class="nav-btn" id="nav-guru" onclick="openTeacherLogin()" aria-label="Menu Guru">👩‍🏫 Guru</button>
+      </div>
+
+      <div class="nav-group">
+        <!-- Pengatur Ukuran Teks A- / A+ (Prompt 3E) -->
+        <button class="nav-btn" onclick="changeFontSize(-0.1)" aria-label="Perkecil ukuran teks">A-</button>
+        <button class="nav-btn" onclick="changeFontSize(0.1)" aria-label="Perbesar ukuran teks">A+</button>
+        <!-- Pengatur Suara Efek & Musik Latar (Prompt 3A) -->
+        <button class="nav-btn" id="btn-sfx" onclick="toggleSfx()" aria-label="Aktifkan atau matikan efek suara">🔊 Efek</button>
+        <button class="nav-btn" id="btn-bgm" onclick="toggleBgm()" aria-label="Aktifkan atau matikan musik latar">🎵 Musik</button>
+        <button class="nav-btn" onclick="navigate('splash')" aria-label="Kembali ke Beranda Awal">🏠 Beranda</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== AREA KONTEN UTAMA ==================== -->
+  <main id="app-main" class="container" role="main"></main>
+
+  <!-- ==================== MODAL NOTIFIKASI RAMAH ANAK ==================== -->
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glossy-card anim-fade" style="max-width:480px; width:100%; text-align:center;">
+      <div id="modal-emoji" style="font-size:3.5rem; margin-bottom:0.5rem;">🌟</div>
+      <h2 id="modal-title" style="margin:0 0 0.5rem; font-size:1.5rem; color:#0f172a;">Judul</h2>
+      <p id="modal-msg" style="margin:0 0 1.25rem; font-size:1.05rem; color:#334155;"></p>
+      <div id="modal-btns" style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <button class="btn-glossy btn-sky" onclick="closeModal()">Siap, Mengerti!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PIN MENU GURU ==================== -->
+  <div id="teacher-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
+    <div class="glossy-card anim-fade" style="max-width:420px; width:100%; text-align:center;">
+      <div style="font-size:3rem; margin-bottom:0.5rem;">🔐</div>
+      <h2 id="t-modal-title" style="margin:0 0 0.4rem;">Masuk Menu Guru</h2>
+      <p style="margin:0 0 1rem; font-size:0.95rem; color:#475569;">Masukkan PIN Guru untuk mengatur nama guru sertifikat, membuka semua pos, atau reset data. (PIN: <strong>1234</strong>)</p>
+      <input type="password" id="pin-input" class="input-kid" style="text-align:center; letter-spacing:0.3em;" maxlength="6" placeholder="••••" aria-label="Masukkan PIN Guru" />
+      <p id="pin-err" style="color:#be123c; font-weight:800; min-height:1.4rem; margin:0.4rem 0;"></p>
+      <div style="display:flex; justify-content:center; gap:0.75rem;">
+        <button class="btn-glossy btn-light" onclick="closeTeacherLogin()">Batal</button>
+        <button class="btn-glossy btn-purple" onclick="submitTeacherPin()">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 2. DATA_MATERI LENGKAP (6 PERTEMUAN + 15 SOAL ASESMEN AKHIR)
+    // =========================================================================
+    const DATA_MATERI = {
+      pertemuan: [
+        {
+          id: 1,
+          judul: "Siklus Air: Tahapan",
+          materi: "Siklus Air",
+          tp: [
+            "Menganalisis tahapan siklus air di Bumi melalui simulasi interaktif dengan tepat.",
+            "Mengaitkan perubahan wujud benda dengan proses terjadinya hujan dalam kehidupan sehari-hari."
+          ],
+          pemantik: {
+            maskot: "Tirta",
+            teks: "Halo, Sobat Sains! Aku Tirta. Kemarin aku berenang di Laut Jawa yang hangat. Tiba-tiba, sinar matahari membuat tubuhku terasa ringan dan melayang tinggi ke langit! Di atas sana, aku bertemu jutaan teman tetes air hingga kami berkumpul menjadi awan kelabu yang dingin. Tak lama kemudian, byur! Kami meluncur turun menyirami kebun teh di Puncak.",
+            pertanyaan: "Bagaimana cara aku bisa terbang ke langit lalu turun kembali menjadi hujan?"
+          },
+          konsep: [
+            {
+              judul: "Penguapan (Evaporasi & Transpirasi)",
+              teks: "Panas matahari membuat air laut, sungai, dan danau menguap menjadi gas tak terlihat (evaporasi). Tumbuhan di hutan tropis Indonesia juga melepaskan uap air dari daunnya (transpirasi).",
+              gambar: "ikon-matahari-uap.png",
+              emoji: "☀️🌊💨"
+            },
+            {
+              judul: "Pembentukan Awan (Kondensasi)",
+              teks: "Semakin tinggi ke langit, suhu udara semakin dingin. Uap air berubah kembali menjadi titik-titik air sangat kecil yang berkumpul membentuk awan (kondensasi).",
+              gambar: "ikon-awan-hujan.png",
+              emoji: "💨❄️☁️"
+            },
+            {
+              judul: "Turunnya Hujan (Presipitasi)",
+              teks: "Titik air di awan terus bergabung hingga berat dan tak mampu lagi ditahan udara. Akhirnya, air jatuh ke Bumi sebagai hujan (presipitasi).",
+              gambar: "ikon-awan-hujan.png",
+              emoji: "🌧️⛰️🌾"
+            },
+            {
+              judul: "Penyerapan Tanah (Infiltrasi)",
+              teks: "Sebagian air hujan mengalir ke sungai menuju laut. Sebagian lagi meresap ke pori-pori tanah menjadi cadangan air bersih (infiltrasi) yang menyuburkan sawah.",
+              gambar: "ikon-siklus-air.png",
+              emoji: "💧🌱🪨"
+            },
+            {
+              judul: "Siklus Tanpa Henti",
+              teks: "Air di Bumi tidak pernah habis maupun bertambah, melainkan terus berputar dalam siklus air. Air hujan hari ini bisa jadi air yang sama dengan zaman dinosaurus!",
+              gambar: "ikon-siklus-air.png",
+              emoji: "🔄🌍💧"
+            }
+          ],
+          lab: [
+            {
+              judul: "Simulator Mesin Cuaca Tirta",
+              instruksi: "Geser pengatur panas matahari untuk melihat kecepatan penguapan air laut, lalu pasangkan 5 label tahapan siklus air ke tempat yang benar!",
+              kesimpulan: "Panas matahari menggerakkan siklus air melalui evaporasi, transpirasi, kondensasi menjadi awan, presipitasi hujan, dan infiltrasi ke dalam tanah."
+            }
+          ],
+          kuis: [
+            { tipe: "pg", soal: "Proses menguapnya air laut dan sungai akibat panas matahari disebut ....", opsi: ["Kondensasi", "Evaporasi", "Presipitasi", "Infiltrasi"], kunci: "Evaporasi", pembahasan: "Evaporasi adalah proses perubahan air permukaan menjadi uap air karena panas matahari.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Tumbuhan di hutan Kalimantan ikut menyumbang uap air ke udara melalui daunnya. Proses ini dinamakan ....", opsi: ["Transpirasi", "Infiltrasi", "Kondensasi", "Abrasi"], kunci: "Transpirasi", pembahasan: "Transpirasi merupakan pelepasan uap air dari tumbuhan ke atmosfer.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Perubahan wujud yang terjadi saat uap air naik ke atmosfer yang dingin dan membentuk awan adalah ....", opsi: ["Cair menjadi gas", "Padat menjadi cair", "Gas menjadi cair", "Cair menjadi padat"], kunci: "Gas menjadi cair", pembahasan: "Pada tahap kondensasi, uap air (gas) mendingin dan mengembun menjadi titik-titik air (cair).", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Jika matahari tertutup awan tebal selama berhari-hari dan suhu udara sangat rendah, dampak yang terjadi pada siklus air adalah ....", opsi: ["Laju evaporasi melambat drastis", "Air laut langsung membeku", "Infiltrasi meningkat tajam", "Hujan turun semakin deras"], kunci: "Laju evaporasi melambat drastis", pembahasan: "Berkurangnya energi panas matahari membuat proses penguapan air (evaporasi) berjalan jauh lebih lambat.", level: "C3", tp: 1 },
+            { tipe: "pg", soal: "Air hujan yang jatuh di halaman rumah dengan tanah gembur dan pepohonan akan masuk ke dalam tanah. Tahap ini disebut ....", opsi: ["Kondensasi", "Evaporasi", "Presipitasi", "Infiltrasi"], kunci: "Infiltrasi", pembahasan: "Infiltrasi adalah proses meresapnya air hujan ke dalam pori-pori tanah menjadi air tanah.", level: "C2", tp: 1 },
+            { tipe: "pg", soal: "Mengapa jumlah total air di Bumi cenderung tetap meskipun setiap hari digunakan manusia dan makhluk hidup?", opsi: ["Karena laut selalu memproduksi air baru", "Karena air mengalami siklus berulang yang seimbang", "Karena hujan berasal dari luar angkasa", "Karena gunung es terus mencair"], kunci: "Karena air mengalami siklus berulang yang seimbang", pembahasan: "Air di Bumi terus berputar melalui siklus hidrologi sehingga jumlah keseluruhannya selalu terjaga.", level: "C4", tp: 1 },
+            { tipe: "bs", soal: "Presipitasi hanya terjadi dalam bentuk hujan air saja di seluruh dunia.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Presipitasi adalah jatuhnya air dari atmosfer ke Bumi yang dapat berupa hujan air, salju, maupun hujan es.", level: "C2", tp: 2 },
+            { tipe: "bs", soal: "Tanpa adanya sinar matahari, siklus air di Bumi tidak dapat berlangsung dengan normal.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Energi panas matahari adalah penggerak utama penguapan air di Bumi.", level: "C2", tp: 1 },
+            { tipe: "urut", soal: "Urutkan tahapan siklus air berikut dimulai dari penguapan di laut!", opsi: ["Evaporasi", "Kondensasi", "Presipitasi", "Infiltrasi"], kunci: "Evaporasi|Kondensasi|Presipitasi|Infiltrasi", pembahasan: "Air menguap (evaporasi), mengembun jadi awan (kondensasi), turun hujan (presipitasi), lalu meresap ke tanah (infiltrasi).", level: "C3", tp: 1 },
+            { tipe: "isian", soal: "Titik-titik air di langit yang berkumpul dalam jumlah sangat banyak dan terlihat melayang disebut ....", opsi: [], kunci: "awan", pembahasan: "Kumpulan titik-titik air hasil kondensasi di atmosfer tampak sebagai awan.", level: "C1", tp: 2 }
+          ],
+          refleksi: [
+            "Tahapan siklus air mana yang paling menarik menurutmu hari ini, dan mengapa?",
+            "Apakah ada istilah dalam siklus air yang masih membuatmu bingung?",
+            "Coba amati sekeliling rumahmu sore ini! Di mana kamu bisa melihat bukti proses penguapan atau pengembunan?"
+          ],
+          lencana: { nama: "Penjelajah Awan", ikon: "lencana-p1.png", emoji: "☁️" }
+        },
+        {
+          id: 2,
+          judul: "Siklus Air: Menjaga Ketersediaan Air",
+          materi: "Siklus Air",
+          tp: [
+            "Menganalisis faktor-faktor yang memengaruhi ketersediaan air bersih dan dampak aktivitas manusia terhadap siklus air.",
+            "Merancang upaya nyata menghemat dan menjaga kelestarian air bersih di lingkungan sekitar."
+          ],
+          pemantik: {
+            maskot: "Tirta",
+            teks: "Aduh, tolong aku! Kemarin saat hujan deras turun di kota, aku ingin sekali masuk ke dalam tanah untuk bertemu teman-temanku di sumur warga. Tapi seluruh permukaan tertutup beton dan aspal keras! Aku pun terpaksa mengalir deras di selokan yang penuh sampah plastik hingga meluap ke jalan raya. Sementara di desa seberang, tanahnya kering kerontang.",
+            pertanyaan: "Mengapa hujan deras tetap bisa menyebabkan banjir sekaligus kekurangan air bersih?"
+          },
+          konsep: [
+            {
+              judul: "Tidak Semua Air Bisa Diminum",
+              teks: "Sebanyak 97% air di Bumi adalah air laut yang asin. Hanya sekitar 3% berupa air tawar, dan sebagian besarnya membeku di kutub. Air bersih yang bisa kita gunakan sangat terbatas!",
+              gambar: "ikon-siklus-air.png",
+              emoji: "🌊97% vs 💧3%"
+            },
+            {
+              judul: "Hutan sebagai Spons Raksasa",
+              teks: "Akar pohon di hutan pegunungan Indonesia menahan air hujan agar meresap pelan-pelan ke tanah. Air ini disimpan menjadi mata air yang mengalir sepanjang tahun, bahkan saat kemarau.",
+              gambar: "ikon-siklus-air.png",
+              emoji: "🌳🌲💧"
+            },
+            {
+              judul: "Bahaya Beton dan Sampah",
+              teks: "Penebangan hutan dan penutupan tanah dengan beton menghalangi infiltrasi. Akibatnya, air hujan langsung mengalir di permukaan (limpasan) dan memicu banjir saat musim hujan, lalu kekeringan saat kemarau.",
+              gambar: "ikon-awan-hujan.png",
+              emoji: "🏙️🚧🌊"
+            },
+            {
+              judul: "Pencemaran Air",
+              teks: "Membuang sampah, limbah deterjen, atau minyak goreng ke sungai merusak kualitas air. Air yang tercemar membunuh ikan dan berbahaya jika dikonsumsi manusia.",
+              gambar: "ikon-siklus-air.png",
+              emoji: "🏭🗑️🐟"
+            },
+            {
+              judul: "Aksi Penjaga Air",
+              teks: "Kita bisa menjaga air dengan membuat lubang biopori, menanam pohon, menutup keran rapat saat menggosok gigi, dan menampung air hujan untuk menyiram tanaman.",
+              gambar: "ikon-siklus-air.png",
+              emoji: "🕳️🍂💧"
+            }
+          ],
+          lab: [
+            {
+              judul: "Simulasi Bukit Hijau & Kartu Aksi Hemat Air",
+              instruksi: "Klik tombol Tebang Pohon atau Tanam Pohon di bukit lalu turunkan hujan untuk mengamati air meresap vs banjir! Setelah itu, pilih kartu aksi hemat air terbaik.",
+              kesimpulan: "Pepohonan menahan air hujan agar meresap menjadi air tanah, sedangkan penebangan hutan memicu banjir saat hujan dan kekeringan saat kemarau."
+            }
+          ],
+          kuis: [
+            { tipe: "pg", soal: "Sebagian besar air di permukaan Bumi tidak dapat langsung diminum manusia karena ....", opsi: ["Berwarna keruh", "Berupa air laut yang asin", "Mengandung banyak es", "Berada di dalam awan"], kunci: "Berupa air laut yang asin", pembahasan: "Sekitar 97% air di Bumi merupakan air laut yang berkadar garam tinggi sehingga tidak layak langsung diminum.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Fungsi utama akar pepohonan di hutan bagi ketersediaan air bersih adalah ....", opsi: ["Menguapkan seluruh air tanah", "Membantu proses infiltrasi dan menyimpan cadangan air", "Menghalangi air hujan jatuh ke tanah", "Mengubah air asin menjadi tawar"], kunci: "Membantu proses infiltrasi dan menyimpan cadangan air", pembahasan: "Akar tumbuhan menggemburkan tanah sehingga air hujan mudah meresap dan tersimpan sebagai air tanah.", level: "C2", tp: 1 },
+            { tipe: "pg", soal: "Sebuah perumahan baru dibangun dengan menutup seluruh halaman menggunakan semen dan aspal tanpa resapan. Dampak yang paling mungkin terjadi saat hujan deras adalah ....", opsi: ["Cadangan air sumur warga melimpah", "Proses kondensasi berhenti", "Terjadi genangan atau banjir karena air sulit meresap", "Air hujan langsung menguap seketika"], kunci: "Terjadi genangan atau banjir karena air sulit meresap", pembahasan: "Lapisan beton dan aspal menutup pori tanah sehingga menghambat infiltrasi dan meningkatkan limpasan banjir.", level: "C3", tp: 1 },
+            { tipe: "pg", soal: "Kegiatan sehari-hari berikut yang paling efektif menghemat air bersih di rumah adalah ....", opsi: ["Mencuci sepeda setiap hari dengan selang mengalir", "Mematikan keran air saat menyabuni tangan atau menggosok gigi", "Membiarkan keran menetes pelan", "Menyiram tanaman pada siang hari terik"], kunci: "Mematikan keran air saat menyabuni tangan atau menggosok gigi", pembahasan: "Mematikan keran saat tidak digunakan mencegah puluhan liter air bersih terbuang sia-sia.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Pembuatan lubang resapan biopori di halaman sekolah bertujuan untuk ....", opsi: ["Tempat membuang sampah plastik", "Meningkatkan daya resap tanah terhadap air hujan", "Menampung air limbah pabrik", "Mencegah terjadinya penguapan"], kunci: "Meningkatkan daya resap tanah terhadap air hujan", pembahasan: "Lubang biopori diisi sampah organik untuk memicu aktivitas cacing tanah yang membuat jalur resapan air.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Warga Desa Sukamaju mengalami kekeringan sumur setiap musim kemarau sejak bukit di dekat desa gundul akibat penebangan liar. Solusi jangka panjang terbaik untuk masalah ini adalah ....", opsi: ["Membeli air kemasan setiap hari selamanya", "Melakukan reboisasi bukit dan membuat sumur resapan", "Mengecor jalan desa dengan beton", "Membendung seluruh sungai agar tidak mengalir"], kunci: "Melakukan reboisasi bukit dan membuat sumur resapan", pembahasan: "Reboisasi mengembalikan kemampuan tanah bukit menahan air hujan agar mata air kembali terisi saat kemarau.", level: "C4", tp: 2 },
+            { tipe: "bs", soal: "Mencuci pakaian menggunakan deterjen berlebihan di sungai tidak memengaruhi siklus air dan makhluk hidup di dalamnya.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Limbah deterjen mencemari air sungai, meracuni ikan, dan menurunkan kualitas air bersih bagi manusia.", level: "C2", tp: 1 },
+            { tipe: "bs", soal: "Air tawar yang dapat diakses manusia di Bumi jumlahnya jauh lebih sedikit dibandingkan air laut.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Dari seluruh air di Bumi, air tawar siap pakai jumlahnya kurang dari 1%.", level: "C1", tp: 1 },
+            { tipe: "urut", soal: "Urutkan langkah membuat lubang resapan biopori di halaman sekolah secara benar!", opsi: ["Pilih lokasi tanah yang sering dilalui aliran air hujan", "Gali lubang silinder di tanah sedalam 80-100 cm", "Masukkan sampah organik (daun kering) ke lubang", "Tutup lubang dengan penutup berpori aman"], kunci: "Pilih lokasi tanah yang sering dilalui aliran air hujan|Gali lubang silinder di tanah sedalam 80-100 cm|Masukkan sampah organik (daun kering) ke lubang|Tutup lubang dengan penutup berpori aman", pembahasan: "Pembuatan biopori dimulai dari memilih lokasi aliran air, menggali lubang, mengisi sampah organik, lalu memasang tutup berpori.", level: "C3", tp: 2 },
+            { tipe: "isian", soal: "Penanaman kembali hutan yang telah gundul agar fungsi resapan air kembali pulih disebut ....", opsi: [], kunci: "reboisasi", pembahasan: "Reboisasi adalah kegiatan menanam kembali pohon di kawasan hutan yang gundul.", level: "C1", tp: 2 }
+          ],
+          refleksi: [
+            "Mengapa menjaga keberadaan pohon dan tanah resapan sangat penting bagi kelangsungan siklus air?",
+            "Hal apa tentang pencemaran atau penghematan air yang masih ingin kamu tanyakan?",
+            "Tuliskan 1 kebiasaan hemat air yang akan mulai kamu lakukan di rumah mulai hari ini!"
+          ],
+          lencana: { nama: "Penjaga Mata Air", ikon: "lencana-p2.png", emoji: "🌱" }
+        },
+        {
+          id: 3,
+          judul: "Bunyi: Sumber dan Perambatan",
+          materi: "Bunyi",
+          tp: [
+            "Menjelaskan terjadinya bunyi dari benda yang bergetar serta mengidentifikasi berbagai sumber bunyi di sekitar.",
+            "Membuktikan perambatan bunyi melalui benda padat, cair, dan gas serta ketidakmampuan bunyi merambat di ruang hampa."
+          ],
+          pemantik: {
+            maskot: "Gema",
+            teks: "Cuit-cuit! Kenalkan, aku Gema si kelelawar! Meski terbang di gua gelap gulita, aku tidak pernah menabrak dinding karena mengandalkan bunyi. Kemarin aku melihat Tirta memukul kentongan bambu di pos ronda. Tok! Tok! Tok! Tanganku merasakan bambunya bergetar, dan suaranya terdengar sampai ke ujung desa. Anehnya, kata astronaut, di luar angkasa yang hampa udara, bunyi kentongan tidak terdengar sama sekali!",
+            pertanyaan: "Dari mana asal bunyi kentongan itu, dan mengapa ia butuh perantara untuk sampai ke telinga kita?"
+          },
+          konsep: [
+            {
+              judul: "Bunyi Berasal dari Getaran",
+              teks: "Semua bunyi dihasilkan oleh benda yang bergetar. Saat kamu berbicara, peganglah lehermu—pita suaramu terasa bergetar! Benda yang bergetar dan menghasilkan bunyi disebut sumber bunyi.",
+              gambar: "ikon-senar-gitar.png",
+              emoji: "🎸〰️🔊"
+            },
+            {
+              judul: "Alat Musik Nusantara",
+              teks: "Di Indonesia, sumber bunyi dimainkan dengan beragam cara: dipetik (sasando), dipukul (gamelan dan tifa), ditiup (seruling), digesek (rebab), atau digoyangkan (angklung).",
+              gambar: "ikon-senar-gitar.png",
+              emoji: "🎶🥁🎋"
+            },
+            {
+              judul: "Bunyi Merambat Melalui Gas (Udara)",
+              teks: "Saat temanmu memanggil namamu di halaman sekolah, gelombang bunyi merambat melalui partikel udara dari mulut temanmu menuju gendang telingamu.",
+              gambar: "ikon-telinga.png",
+              emoji: "🗣️💨👂"
+            },
+            {
+              judul: "Bunyi Merambat Melalui Padat & Cair",
+              teks: "Bunyi merambat paling cepat melalui benda padat (seperti menempelkan telinga di meja yang diketuk) dan juga merambat melalui benda cair (seperti lumba-lumba berkomunikasi di laut).",
+              gambar: "ikon-telepon-kaleng.png",
+              emoji: "🪵🐬🔊"
+            },
+            {
+              judul: "Bunyi Tidak Merambat di Ruang Hampa",
+              teks: "Bunyi membutuhkan medium (zat perantara) untuk merambat. Di ruang angkasa yang hampa udara (tidak ada partikel padat, cair, maupun gas), bunyi tidak dapat merambat sama sekali.",
+              gambar: "ikon-telinga.png",
+              emoji: "🚀🌑🔇"
+            }
+          ],
+          lab: [
+            {
+              judul: "Lab Getaran & Perambatan Bunyi Gema",
+              instruksi: "Petik senar gitar untuk melihat getarannya, uji telepon kaleng dengan tali kencang vs kendur, lalu pompa udara keluar dari toples bel untuk menguji ruang hampa!",
+              kesimpulan: "Bunyi berasal dari getaran dan merambat paling baik melalui zat padat (tali kencang), namun tidak dapat merambat di ruang hampa tanpa udara."
+            }
+          ],
+          kuis: [
+            { tipe: "pg", soal: "Syarat utama sebuah benda dapat menghasilkan bunyi adalah benda tersebut harus ....", opsi: ["Berwarna cerah", "Bergetar", "Terkena cahaya", "Berukuran besar"], kunci: "Bergetar", pembahasan: "Setiap bunyi dihasilkan oleh benda yang mengalami getaran.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Alat musik tradisional dari Nusa Tenggara Timur yang menghasilkan bunyi dengan cara dipetik adalah ....", opsi: ["Tifa", "Angklung", "Sasando", "Seruling"], kunci: "Sasando", pembahasan: "Sasando adalah alat musik petik berdawai khas Pulau Rote, Nusa Tenggara Timur.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Urutan kecepatan perambatan bunyi dari yang paling cepat hingga paling lambat adalah ....", opsi: ["Gas – Cair – Padat", "Cair – Gas – Padat", "Padat – Cair – Gas", "Padat – Gas – Cair"], kunci: "Padat – Cair – Gas", pembahasan: "Partikel pada zat padat tersusun sangat rapat sehingga menghantarkan getaran bunyi paling cepat dibanding zat cair dan gas.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Dina menempelkan telinganya di ujung meja kayu panjang, lalu Budi mengetuk ujung meja lainnya dengan pelan. Dina dapat mendengar ketukan itu dengan sangat jelas karena ....", opsi: ["Meja kayu menghasilkan listrik", "Bunyi merambat lebih baik melalui benda padat daripada udara", "Udara di sekitar meja menghilang", "Meja kayu memperbesar ukuran telinga"], kunci: "Bunyi merambat lebih baik melalui benda padat daripada udara", pembahasan: "Kayu merupakan zat padat yang mampu merambatkan gelombang bunyi lebih cepat dan jelas dibandingkan udara.", level: "C3", tp: 2 },
+            { tipe: "pg", soal: "Dua orang astronaut berada di permukaan Bulan yang tidak memiliki atmosfer (ruang hampa). Jika salah satu astronaut memukul palu ke batu di dekat temannya, yang terjadi adalah ....", opsi: ["Bunyi pukulan terdengar sangat keras", "Bunyi pukulan terdengar samar", "Tidak terdengar bunyi sama sekali karena tidak ada medium perambat", "Bunyi merambat melalui cahaya matahari"], kunci: "Tidak terdengar bunyi sama sekali karena tidak ada medium perambat", pembahasan: "Bunyi merupakan gelombang mekanik yang tidak dapat merambat di ruang hampa karena ketiadaan partikel perantara.", level: "C4", tp: 2 },
+            { tipe: "pg", soal: "Ikan paus dan lumba-lumba di laut dapat saling berkomunikasi dari jarak jauh membuktikan bahwa bunyi merambat melalui ....", opsi: ["Benda cair", "Ruang hampa", "Benda gas", "Medan magnet"], kunci: "Benda cair", pembahasan: "Air laut merupakan zat cair yang dapat menghantarkan gelombang bunyi.", level: "C2", tp: 2 },
+            { tipe: "bs", soal: "Ketika senar gitar dipetik dan kemudian kita pegang erat hingga berhenti bergetar, bunyinya akan langsung hilang.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Berhentinya getaran pada senar membuat sumber bunyi berhenti menghasilkan gelombang bunyi.", level: "C2", tp: 1 },
+            { tipe: "bs", soal: "Bunyi ledakan bintang di luar angkasa dapat terdengar langsung oleh astronaut di luar pesawat tanpa alat radio.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Luar angkasa adalah ruang hampa udara sehingga gelombang bunyi tidak dapat merambat di sana.", level: "C3", tp: 2 },
+            { tipe: "urut", soal: "Urutkan medium berikut dari yang paling lambat hingga paling cepat merambatkan bunyi!", opsi: ["Udara di lapangan", "Air kolam renang", "Rel kereta api besi"], kunci: "Udara di lapangan|Air kolam renang|Rel kereta api besi", pembahasan: "Bunyi merambat paling lambat di udara (gas), lebih cepat di air (cair), dan paling cepat di rel besi (padat).", level: "C3", tp: 2 },
+            { tipe: "isian", soal: "Benda yang bergetar dan menghasilkan bunyi disebut ....", opsi: [], kunci: "sumber bunyi", pembahasan: "Segala benda yang menghasilkan getaran bunyi dinamakan sumber bunyi.", level: "C1", tp: 1 }
+          ],
+          refleksi: [
+            "Percobaan atau contoh mana yang paling meyakinkanmu bahwa bunyi berasal dari getaran?",
+            "Bagian mana dari perambatan bunyi (padat, cair, gas, ruang hampa) yang masih perlu penjelasan tambahan?",
+            "Coba buat telepon kaleng sederhana bersama temanmu di rumah, lalu perhatikan bagaimana suaramu merambat lewat benang!"
+          ],
+          lencana: { nama: "Ahli Gelombang Bunyi", ikon: "lencana-p3.png", emoji: "🎵" }
+        },
+        {
+          id: 4,
+          judul: "Bunyi: Sifat dan Pendengaran",
+          materi: "Bunyi",
+          tp: [
+            "Membedakan sifat-sifat bunyi (pemantulan dan penyerapan) serta membedakan gaung dan gema.",
+            "Menguraikan cara kerja telinga manusia mendengar bunyi dan cara merawat kesehatan indra pendengaran."
+          ],
+          pemantik: {
+            maskot: "Gema",
+            teks: "Halo lagi! Kemarin aku terbang melintasi tebing kapur di Raja Ampat dan berteriak, 'Halooo!' Satu detik kemudian, tebing itu menjawab, 'Halooo!' Itu namanya gema, dan aku memakainya untuk berburu mangsa di malam hari. Tapi anehnya, saat aku masuk ke studio musik yang dindingnya dilapisi busa tebal, teriakanku sama sekali tidak memantul! Suaranya terasa empuk dan langsung hilang.",
+            pertanyaan: "Mengapa dinding tebing bisa memantulkan suaraku, sedangkan dinding busa justru menyerapnya?"
+          },
+          konsep: [
+            {
+              judul: "Pemantulan Bunyi",
+              teks: "Bunyi dapat dipantulkan jika mengenai permukaan benda yang keras dan rata, seperti dinding beton, tebing batu, atau logam. Contohnya adalah bunyi pantul di dalam gua.",
+              gambar: "ikon-senar-gitar.png",
+              emoji: "⛰️📢↩️"
+            },
+            {
+              judul: "Gaung dan Gema",
+              teks: "Gaung adalah bunyi pantul yang terdengar hampir bersamaan dengan bunyi asli sehingga suara tidak jelas (misalnya di aula kosong). Gema adalah bunyi pantul yang terdengar lengkap setelah bunyi asli selesai (misalnya di tebing tinggi).",
+              gambar: "ikon-senar-gitar.png",
+              emoji: "🏛️ vs 🏔️"
+            },
+            {
+              judul: "Penyerapan Bunyi",
+              teks: "Bunyi dapat diserap oleh benda-benda yang permukaannya lunak, empuk, dan berpori, seperti busa, karpet, kain wol, dan kapas. Benda ini disebut peredam bunyi.",
+              gambar: "ikon-senar-gitar.png",
+              emoji: "🧽🧶🔇"
+            },
+            {
+              judul: "Manfaat Peredam Bunyi",
+              teks: "Dinding bioskop, studio rekaman, dan gedung konser dilapisi karpet serta busa peredam agar tidak terjadi gaung dan suara tidak bocor keluar ruangan.",
+              gambar: "ikon-senar-gitar.png",
+              emoji: "🎬🛋️🔊"
+            },
+            {
+              judul: "Cara Telinga Mendengar",
+              teks: "Daun telinga menangkap gelombang bunyi, masuk ke liang telinga, menggetarkan gendang telinga, diteruskan tiga tulang pendengaran, lalu diubah menjadi sinyal listrik di rumah siput (koklea) menuju otak.",
+              gambar: "ikon-telinga.png",
+              emoji: "👂➡️🧠"
+            },
+            {
+              judul: "Merawat Kesehatan Telinga",
+              teks: "Hindari mendengar musik terlalu keras lewat earphone, jangan mengorek telinga dengan benda tajam atau terlalu dalam, dan segera periksa ke dokter THT jika telinga sakit.",
+              gambar: "ikon-telinga.png",
+              emoji: "🎧🔉✅"
+            }
+          ],
+          lab: [
+            {
+              judul: "Lab Gelombang, Gua Gema-Gaung & Telinga",
+              instruksi: "Ubah frekuensi & volume gelombang, uji pantulan suara di gua dinding dekat (gaung) vs jauh (gema), dan susun urutan jalannya bunyi di telinga manusia!",
+              kesimpulan: "Frekuensi menentukan tinggi-rendah nada, volume menentukan kuat-lemah bunyi, dinding jauh menghasilkan gema, dan bagian telinga bekerja berurutan menghantarkan getaran ke otak."
+            }
+          ],
+          kuis: [
+            { tipe: "pg", soal: "Benda-benda berikut yang paling baik digunakan sebagai peredam bunyi di studio musik adalah ....", opsi: ["Kaca dan keramik", "Busa dan karpet tebal", "Seng dan besi", "Batu marmer dan kayu keras"], kunci: "Busa dan karpet tebal", pembahasan: "Busa dan karpet memiliki permukaan lunak dan berpori yang efektif menyerap gelombang bunyi.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Bunyi pantul yang terdengar sebagian bersamaan dengan bunyi asli sehingga mengganggu kejelasan suara disebut ....", opsi: ["Gema", "Gaung", "Resonansi", "Sonar"], kunci: "Gaung", pembahasan: "Gaung terjadi ketika jarak dinding pemantul cukup dekat sehingga bunyi pantul bertabrakan dengan bunyi asli.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Bagian telinga yang pertama kali bergetar saat menerima gelombang bunyi dari liang telinga adalah ....", opsi: ["Daun telinga", "Gendang telinga", "Rumah siput (koklea)", "Saluran setengah lingkaran"], kunci: "Gendang telinga", pembahasan: "Gendang telinga merupakan selaput tipis yang bergetar saat gelombang bunyi masuk melalui liang telinga.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Ayah dan Raka baru saja pindah ke rumah baru yang masih kosong tanpa perabotan. Saat Raka berbicara, suaranya terdengar menggema dan kurang jelas. Hal ini terjadi karena ....", opsi: ["Udara di rumah baru sangat dingin", "Dinding beton yang kosong memantulkan bunyi tanpa ada perabot penyerap", "Rumah baru tidak memiliki jendela", "Gelombang bunyi tidak dapat merambat di ruang kosong"], kunci: "Dinding beton yang kosong memantulkan bunyi tanpa ada perabot penyerap", pembahasan: "Dinding keras tanpa perabot lunak seperti sofa atau tirai memantulkan bunyi secara berulang sehingga menimbulkan gaung.", level: "C3", tp: 1 },
+            { tipe: "pg", soal: "Teknologi kapal laut untuk mengukur kedalaman dasar laut di perairan Indonesia memanfaatkan sifat bunyi yaitu ....", opsi: ["Bunyi dapat diserap air", "Bunyi dapat dibiaskan", "Bunyi dapat dipantulkan", "Bunyi dapat diuraikan"], kunci: "Bunyi dapat dipantulkan", pembahasan: "Kapal memancarkan gelombang bunyi ke dasar laut dan menghitung waktu pantulannya untuk menentukan kedalaman.", level: "C3", tp: 1 },
+            { tipe: "pg", soal: "Jika gendang telinga seseorang robek akibat kebiasaan mengorek telinga terlalu dalam dengan benda keras, akibat yang terjadi adalah ....", opsi: ["Daun telinga tidak bisa menangkap suara", "Getaran bunyi gagal diteruskan dengan baik ke tulang pendengaran", "Otak berhenti menerima sinyal cahaya", "Rumah siput menghasilkan suara sendiri"], kunci: "Getaran bunyi gagal diteruskan dengan baik ke tulang pendengaran", pembahasan: "Kerusakan gendang telinga menghambat penerusan getaran bunyi dari telinga luar ke telinga tengah.", level: "C4", tp: 2 },
+            { tipe: "bs", soal: "Gema hanya dapat terjadi apabila jarak antara sumber bunyi dengan dinding pemantul cukup jauh, seperti di tebing pegunungan.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Jarak yang jauh membuat bunyi pantul tiba setelah bunyi asli selesai diucapkan.", level: "C2", tp: 1 },
+            { tipe: "bs", soal: "Menggunakan headset dengan volume maksimal selama berjam-jam aman bagi kesehatan gendang telinga dan rumah siput.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Paparan suara terlalu keras secara terus-menerus dapat merusak sel saraf pendengaran di koklea secara permanen.", level: "C2", tp: 2 },
+            { tipe: "urut", soal: "Urutkan jalannya proses mendengar bunyi pada telinga manusia berikut ini!", opsi: ["Daun telinga menangkap bunyi", "Gendang telinga bergetar", "Tulang pendengaran bergetar", "Rumah siput mengubah getaran jadi sinyal ke otak"], kunci: "Daun telinga menangkap bunyi|Gendang telinga bergetar|Tulang pendengaran bergetar|Rumah siput mengubah getaran jadi sinyal ke otak", pembahasan: "Bunyi ditangkap daun telinga, menggetarkan gendang telinga, diteruskan tulang pendengaran, lalu diproses rumah siput menuju otak.", level: "C3", tp: 2 },
+            { tipe: "isian", soal: "Bagian telinga dalam yang berbentuk melingkar dan berfungsi mengubah getaran bunyi menjadi sinyal saraf menuju otak disebut rumah siput atau ....", opsi: [], kunci: "koklea", pembahasan: "Koklea (rumah siput) berisi cairan dan sel rambut halus yang menerjemahkan getaran menjadi impuls saraf.", level: "C1", tp: 2 }
+          ],
+          refleksi: [
+            "Apa perbedaan utama antara gaung dan gema yang kamu pahami hari ini?",
+            "Bagian telinga mana yang fungsinya masih membuatmu penasaran atau bingung?",
+            "Bagaimana cara kamu menjaga kesehatan telingamu saat menggunakan gawai atau berada di tempat bising?"
+          ],
+          lencana: { nama: "Penjaga Harmoni", ikon: "lencana-p4.png", emoji: "🎧" }
+        },
+        {
+          id: 5,
+          judul: "Cahaya: Sifat-Sifat",
+          materi: "Cahaya",
+          tp: [
+            "Mengidentifikasi sifat-sifat cahaya (merambat lurus, menembus benda bening, dapat dipantulkan, dapat dibiaskan, dan dapat diuraikan) melalui percobaan virtual.",
+            "Menganalisis peristiwa pembiasan dan penguraian cahaya dalam fenomena sehari-hari."
+          ],
+          pemantik: {
+            maskot: "Sinar",
+            teks: "Kelap-kelip! Hai, aku Sinar si kunang-kunang! Hujan baru saja reda di kebun milik Tirta. Saat matahari bersinar cerah menembus tetesan hujan yang tersisa di udara, tiba-tiba muncul lengkungan warna-warni indah di langit: merah, jingga, kuning, hijau, biru, nila, ungu! Aku juga suka bermain di tepi kolam ikan yang jernih—tapi aneh, kaki bangau yang berdiri di dalam air kolam terlihat seperti bengkok!",
+            pertanyaan: "Mengapa cahaya matahari yang putih bisa berubah menjadi pelangi, dan mengapa benda di dalam air tampak bengkok?"
+          },
+          konsep: [
+            {
+              judul: "Cahaya Merambat Lurus",
+              teks: "Cahaya selalu bergerak lurus ke segala arah dari sumbernya. Buktinya adalah berkas cahaya matahari yang menerobos celah dedaunan pohon di hutan atau sorot lampu senter di malam hari.",
+              gambar: "ikon-senter.png",
+              emoji: "🔦➡️✨"
+            },
+            {
+              judul: "Cahaya Menembus Benda Bening",
+              teks: "Cahaya dapat melewati benda bening (transparan) seperti kaca jendela dan air jernih. Sebaliknya, benda gelap (seperti kayu dan tembok) menghalangi cahaya sehingga terbentuk bayangan.",
+              gambar: "ikon-senter.png",
+              emoji: "🪟☀️🎭"
+            },
+            {
+              judul: "Cahaya Dapat Dipantulkan",
+              teks: "Ketika mengenai permukaan mengilap dan rata seperti cermin datar atau permukaan air danau yang tenang, cahaya akan memantul teratur sehingga kita bisa melihat bayangan wajah kita.",
+              gambar: "ikon-cermin.png",
+              emoji: "🪞✨😊"
+            },
+            {
+              judul: "Cahaya Dapat Dibiaskan",
+              teks: "Cahaya berbelok arah saat melewati dua medium yang berbeda kerapatannya, misalnya dari udara ke air. Inilah sebabnya dasar kolam renang yang jernih terlihat lebih dangkal dan sedotan dalam gelas tampak patah.",
+              gambar: "ikon-prisma-pelangi.png",
+              emoji: "🥛✏️📐"
+            },
+            {
+              judul: "Cahaya Dapat Diuraikan (Dispersi)",
+              teks: "Cahaya putih matahari sebenarnya terdiri dari tujuh warna spektrum (Me-Ji-Ku-Hi-Bi-Ni-U). Saat melewati prisma kaca atau tetesan air hujan, cahaya putih terurai menjadi pelangi.",
+              gambar: "ikon-prisma-pelangi.png",
+              emoji: "🔺☀️🌈"
+            },
+            {
+              judul: "Benda Gelap, Bening, dan Buram",
+              teks: "Benda bening meneruskan hampir seluruh cahaya (kaca bening); benda buram meneruskan sebagian cahaya (kertas HVS, kaca es); benda gelap tidak meneruskan cahaya sama sekali (batu, buku).",
+              gambar: "ikon-senter.png",
+              emoji: "🥃📄🪵"
+            }
+          ],
+          lab: [
+            {
+              judul: "Meja Optik Ajaib Sinar",
+              instruksi: "Uji sinar senter pada benda bening, buram, dan gelap; putar sudut cermin datar agar sinar pantul mengenai target bintang; dan amati pembiasan pensil di gelas berisi air!",
+              kesimpulan: "Cahaya menembus benda bening, terhalang benda gelap membentuk bayangan, dipantulkan cermin dengan sudut sama, dan dibiaskan saat melewati udara ke air."
+            }
+          ],
+          kuis: [
+            { tipe: "pg", soal: "Sinar matahari yang masuk melalui celah jendela kamar di pagi hari tampak berupa garis lurus. Hal ini membuktikan bahwa cahaya ....", opsi: ["Dapat diuraikan", "Merambat lurus", "Dapat dibiaskan", "Menembus benda gelap"], kunci: "Merambat lurus", pembahasan: "Berkas cahaya yang lurus saat melewati celah sempit menunjukkan sifat cahaya merambat lurus.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Manakah kelompok benda berikut yang termasuk benda bening (transparan)?", opsi: ["Kayu, tembok, besi", "Kaca jendela polos, air jernih, plastik bening", "Kertas karton, buku tebal, batu", "Kaca buram, kain gorden tebal, seng"], kunci: "Kaca jendela polos, air jernih, plastik bening", pembahasan: "Benda bening meneruskan hampir seluruh cahaya yang mengenainya sehingga benda di baliknya tampak jelas.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Peristiwa munculnya pelangi setelah hujan turun merupakan bukti bahwa cahaya matahari dapat ....", opsi: ["Diserap", "Dibiaskan saja", "Diuraikan (dispersi)", "Dihalangi awan"], kunci: "Diuraikan (dispersi)", pembahasan: "Tetesan air hujan bertindak seperti prisma kecil yang menguraikan cahaya putih matahari menjadi tujuh warna pelangi.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Riko memasukkan sendok ke dalam gelas bening berisi air jernih. Dari samping gelas, gagang sendok terlihat seolah-olah patah atau bengkok. Peristiwa ini terjadi karena ....", opsi: ["Sendok melunak di dalam air", "Cahaya mengalami pembiasan saat berpindah dari air ke udara", "Gelas kaca memantulkan seluruh cahaya", "Air menyerap warna sendok"], kunci: "Cahaya mengalami pembiasan saat berpindah dari air ke udara", pembahasan: "Cahaya dari bagian sendok di dalam air dibelokkan (dibiaskan) saat keluar menuju udara sehingga tampak bergeser.", level: "C3", tp: 2 },
+            { tipe: "pg", soal: "Saat bermain teater bayangan wayang kulit, dalang menyorotkan lampu ke arah wayang yang terbuat dari kulit kerbau. Bayangan wayang muncul di layar putih karena ....", opsi: ["Wayang kulit bersifat bening", "Cahaya merambat lurus dan terhalang oleh benda gelap", "Cahaya mengalami pembiasan", "Layar putih memancarkan cahaya sendiri"], kunci: "Cahaya merambat lurus dan terhalang oleh benda gelap", pembahasan: "Wayang kulit merupakan benda gelap yang menghalangi rambatan lurus cahaya sehingga membentuk bayangan di layar.", level: "C3", tp: 1 },
+            { tipe: "pg", soal: "Seorang nelayan hendak menombak ikan yang terlihat berenang di sungai yang sangat jernih. Agar tombaknya tepat mengenai ikan, nelayan tersebut harus mengarahkan tombak sedikit lebih dalam dari posisi ikan yang terlihat karena ....", opsi: ["Ikan selalu berenang mundur", "Pembiasan cahaya membuat posisi ikan tampak lebih dangkal dari aslinya", "Air sungai memantulkan bayangan langit", "Cahaya tidak dapat menembus air sungai"], kunci: "Pembiasan cahaya membuat posisi ikan tampak lebih dangkal dari aslinya", pembahasan: "Pembiasan cahaya dari air ke udara menghasilkan bayangan semu ikan yang lebih dekat ke permukaan daripada posisi sebenarnya.", level: "C4", tp: 2 },
+            { tipe: "bs", soal: "Pemantulan teratur terjadi apabila cahaya mengenai permukaan yang rata dan mengilap seperti cermin datar.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Permukaan rata memantulkan berkas cahaya sejajar ke satu arah yang teratur sehingga membentuk bayangan jelas.", level: "C2", tp: 1 },
+            { tipe: "bs", soal: "Bayangan suatu benda akan terbentuk apabila cahaya melewati benda bening seperti kaca jendela yang bersih.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Bayangan terbentuk ketika cahaya terhalang oleh benda gelap (tidak tembus cahaya), bukan benda bening.", level: "C2", tp: 1 },
+            { tipe: "urut", soal: "Urutkan 4 warna pertama spektrum pelangi dari panjang gelombang terpanjang (paling atas)!", opsi: ["Merah", "Jingga", "Kuning", "Hijau"], kunci: "Merah|Jingga|Kuning|Hijau", pembahasan: "Urutan warna pelangi dari atas ke bawah adalah Merah, Jingga, Kuning, Hijau, Biru, Nila, dan Ungu.", level: "C1", tp: 2 },
+            { tipe: "isian", soal: "Peristiwa pembelokan arah rambat cahaya ketika melewati dua medium yang berbeda kerapatannya (misalnya udara dan air) disebut ....", opsi: [], kunci: "pembiasan", pembahasan: "Pembiasan (refraksi) adalah pembelokan cahaya akibat perbedaan kerapatan medium yang dilaluinya.", level: "C1", tp: 2 }
+          ],
+          refleksi: [
+            "Sifat cahaya mana yang paling sering kamu temui di rumah hari ini?",
+            "Apakah ada perbedaan antara pemantulan dan pembiasan cahaya yang masih membingungkan bagimu?",
+            "Coba buat pelangi mini di rumah dengan menyenterkan senter ke arah gelas berisi air di depan kertas putih!"
+          ],
+          lencana: { nama: "Pengurai Pelangi", ikon: "lencana-p5.png", emoji: "🌈" }
+        },
+        {
+          id: 6,
+          judul: "Cahaya: Penglihatan dan Penerapan",
+          materi: "Cahaya",
+          tp: [
+            "Menjelaskan proses mata manusia melihat benda melalui pemantulan cahaya serta fungsi bagian-bagian utama mata.",
+            "Mengaitkan penerapan sifat-sifat cahaya pada alat optik sederhana dan cara menjaga kesehatan mata."
+          ],
+          pemantik: {
+            maskot: "Sinar",
+            teks: "Tadi malam saat listrik padam total di rumah Tirta, kamarnya menjadi gelap gulita. Tirta membuka matanya lebar-lebar, tetapi ia sama sekali tidak bisa melihat lemari maupun bukunya! Begitu aku menyalakan cahaya kunang-kunangku, seketika semua benda di kamar terlihat jelas. Ternyata, mata kita tidak memancarkan sinar seperti lampu senter, melainkan menangkap cahaya yang memantul dari benda-benda di sekitar!",
+            pertanyaan: "Bagaimana perjalanan cahaya dari sebuah benda hingga bisa dikenali sebagai gambar oleh otak kita?"
+          },
+          konsep: [
+            {
+              judul: "Syarat Kita Dapat Melihat",
+              teks: "Kita dapat melihat sebuah benda karena ada sumber cahaya (matahari/lampu) yang menyinari benda itu, lalu cahaya tersebut dipantulkan oleh benda masuk ke dalam mata kita. Tanpa cahaya, mata tidak bisa melihat apa pun.",
+              gambar: "ikon-mata.png",
+              emoji: "💡🍎👁️"
+            },
+            {
+              judul: "Bagian Luar Pelindung Mata",
+              teks: "Alis menahan keringat dari dahi, kelopak mata berkedip untuk membasahi dan melindungi bola mata, sedangkan bulu mata menyaring debu agar tidak masuk ke mata.",
+              gambar: "ikon-mata.png",
+              emoji: "👁️✨🛡️"
+            },
+            {
+              judul: "Cara Kerja Mata Melihat",
+              teks: "Cahaya pantul dari benda masuk melewati kornea (selaput bening), melewati pupil (pengatur banyak sedikitnya cahaya), difokuskan lensa mata, jatuh tepat di retina, lalu dikirim saraf optik ke otak.",
+              gambar: "ikon-mata.png",
+              emoji: "👁️🔍🧠"
+            },
+            {
+              judul: "Pupil Membesar dan Mengecil",
+              teks: "Saat berada di tempat terang benderang, pupil mengecil agar mata tidak silau. Saat berada di ruangan redup, pupil membesar untuk menangkap lebih banyak cahaya.",
+              gambar: "ikon-mata.png",
+              emoji: "☀️👁️🌙"
+            },
+            {
+              judul: "Penerapan Sifat Cahaya di Sekitar Kita",
+              teks: "Kaca spion motor memakai cermin cembung agar area belakang tampak luas. Periskop kapal selam memakai dua cermin datar sejajar. Kaca pembesar (lup) memakai lensa cembung agar tulisan kecil tampak besar.",
+              gambar: "ikon-cermin.png",
+              emoji: "🛵🔭🔍"
+            },
+            {
+              judul: "Menjaga Kesehatan Mata",
+              teks: "Bacalah buku di tempat cukup terang dengan jarak sekitar 30 cm, istirahatkan mata setiap 20 menit saat menatap layar gawai (aturan 20-20-20), dan makan makanan kaya vitamin A seperti wortel dan pepaya.",
+              gambar: "ikon-mata.png",
+              emoji: "🥕📖💡"
+            }
+          ],
+          lab: [
+            {
+              judul: "Lab Mata, Prisma Pelangi & Lingkaran Newton",
+              instruksi: "Nyalakan lampu untuk melihat pantulan cahaya ke mata, susun fungsi 6 bagian mata, sorot prisma menjadi pelangi Me-Ji-Ku-Hi-Bi-Ni-U, dan putar Lingkaran Newton!",
+              kesimpulan: "Kita melihat karena cahaya dipantulkan benda masuk ke mata, dan cahaya putih merupakan gabungan dari tujuh warna spektrum pelangi."
+            }
+          ],
+          kuis: [
+            { tipe: "pg", soal: "Alasan utama kita dapat melihat sebuah apel merah di atas meja adalah ....", opsi: ["Mata kita memancarkan sinar ke arah apel", "Apel memancarkan cahaya sendiri di tempat gelap", "Cahaya lampu menyinari apel lalu dipantulkan masuk ke mata kita", "Udara di sekitar apel menghantarkan warna"], kunci: "Cahaya lampu menyinari apel lalu dipantulkan masuk ke mata kita", pembahasan: "Kita melihat benda karena cahaya dari sumber cahaya mengenai benda dan dipantulkan menuju mata kita.", level: "C2", tp: 1 },
+            { tipe: "pg", soal: "Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam bola mata adalah ....", opsi: ["Kornea", "Pupil", "Retina", "Saraf optik"], kunci: "Pupil", pembahasan: "Pupil bekerja sama dengan iris untuk membesar saat redup dan mengecil saat terang guna mengatur cahaya masuk.", level: "C1", tp: 1 },
+            { tipe: "pg", soal: "Kaca spion pada sepeda motor dan mobil menggunakan jenis cermin cembung karena sifatnya yang ....", opsi: ["Membuat bayangan benda tampak terbalik", "Menghasilkan bayangan tegak dan memperluas area pandang", "Menguraikan cahaya lampu menjadi pelangi", "Menyerap seluruh cahaya matahari"], kunci: "Menghasilkan bayangan tegak dan memperluas area pandang", pembahasan: "Cermin cembung membentuk bayangan maya, tegak, diperkecil sehingga pengemudi dapat melihat area belakang secara luas.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Ketika listrik padam di malam hari dan kita keluar dari kamar gelap menuju teras yang terang benderang terkena lampu sorot, perubahan yang terjadi pada mata kita adalah ....", opsi: ["Pupil langsung mengecil untuk mengurangi cahaya masuk", "Pupil membesar selebar mungkin", "Lensa mata berubah warna menjadi hitam", "Retina berhenti menangkap cahaya"], kunci: "Pupil langsung mengecil untuk mengurangi cahaya masuk", pembahasan: "Pada lingkungan sangat terang, iris mengecilkan ukuran pupil agar retina tidak menerima cahaya berlebih yang menyilaukan.", level: "C3", tp: 1 },
+            { tipe: "pg", soal: "Alat optik pada kapal selam yang memanfaatkan pemantulan cahaya menggunakan dua cermin datar untuk melihat keadaan di permukaan laut adalah ....", opsi: ["Teleskop", "Mikroskop", "Periskop", "Kaca pembesar (lup)"], kunci: "Periskop", pembahasan: "Periskop memantulkan cahaya dari cermin datar atas ke cermin datar bawah sehingga pengamat di bawah dapat melihat objek di atas.", level: "C2", tp: 2 },
+            { tipe: "pg", soal: "Siti sering membaca komik sambil tiduran di kamar yang remang-remang dengan jarak buku sangat dekat ke wajah. Jika kebiasaan ini terus dilakukan, gangguan penglihatan yang berisiko dialaminya adalah ....", opsi: ["Mata menjadi lebih tajam di tempat gelap", "Otot lensa mata cepat lelah dan berisiko mengalami rabun jauh (miopi)", "Pupil mata tidak bisa mengecil lagi", "Warna benda terlihat menjadi pelangi"], kunci: "Otot lensa mata cepat lelah dan berisiko mengalami rabun jauh (miopi)", pembahasan: "Membaca terlalu dekat di tempat redup memaksa lensa mata terus mencembung kuat sehingga memicu kelelahan mata dan rabun jauh.", level: "C4", tp: 2 },
+            { tipe: "bs", soal: "Di dalam ruangan yang tertutup rapat tanpa celah cahaya sedikit pun (gelap total), mata manusia yang sehat tetap bisa melihat benda berwarna putih.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Tanpa adanya cahaya yang dipantulkan oleh benda, mata manusia tidak dapat melihat benda apa pun dalam gelap total.", level: "C2", tp: 1 },
+            { tipe: "bs", soal: "Retina berfungsi sebagai layar di bagian belakang bola mata tempat terbentuknya bayangan benda.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Lensa mata memfokuskan cahaya agar jatuh tepat di retina untuk kemudian diteruskan ke otak.", level: "C1", tp: 1 },
+            { tipe: "urut", soal: "Urutkan jalur masuknya cahaya pantul dari benda ke dalam mata manusia hingga dikenali otak!", opsi: ["Kornea menerima cahaya masuk", "Pupil mengatur jumlah cahaya", "Lensa mata memfokuskan cahaya", "Retina menangkap bayangan & dikirim saraf optik"], kunci: "Kornea menerima cahaya masuk|Pupil mengatur jumlah cahaya|Lensa mata memfokuskan cahaya|Retina menangkap bayangan & dikirim saraf optik", pembahasan: "Cahaya melewati kornea, diatur jumlahnya oleh pupil, difokuskan lensa mata, lalu ditangkap retina menuju saraf otak.", level: "C3", tp: 1 },
+            { tipe: "isian", soal: "Kaca pembesar atau lup memanfaatkan pembiasan cahaya menggunakan jenis lensa ....", opsi: [], kunci: "cembung", pembahasan: "Lup menggunakan satu lensa cembung untuk membentuk bayangan benda kecil tampak lebih besar dan tegak.", level: "C1", tp: 2 }
+          ],
+          refleksi: [
+            "Hal baru apa tentang cara kerja mata atau alat optik yang paling membuatmu kagum hari ini?",
+            "Apakah ada bagian mata atau alat optik yang masih membingungkan bagimu?",
+            "Tuliskan 1 kebiasaan baik yang akan kamu terapkan untuk menjaga kesehatan matamu saat belajar atau bermain gawai!"
+          ],
+          lencana: { nama: "Maestro Optik", ikon: "lencana-p6.png", emoji: "🔭" }
+        }
+      ],
+      asesmenAkhir: [
+        { tipe: "pg", materi: "Siklus Air", soal: "Urutan tahapan siklus air yang tepat setelah air laut menguap akibat panas matahari adalah ....", opsi: ["Infiltrasi -> Presipitasi -> Kondensasi", "Kondensasi -> Presipitasi -> Infiltrasi", "Presipitasi -> Infiltrasi -> Kondensasi", "Transpirasi -> Infiltrasi -> Presipitasi"], kunci: "Kondensasi -> Presipitasi -> Infiltrasi", pembahasan: "Uap air mengalami kondensasi menjadi awan, turun sebagai presipitasi (hujan), lalu meresap ke tanah (infiltrasi).", level: "C2", tp: 1 },
+        { tipe: "pg", materi: "Siklus Air", soal: "Pembangunan kawasan industri yang menggunduli hutan resapan di daerah hulu sungai dapat menyebabkan bencana pada musim hujan dan kemarau berupa ....", opsi: ["Banjir saat hujan dan kekeringan saat kemarau", "Kekeringan saat hujan dan banjir saat kemarau", "Berhentinya proses penguapan di laut", "Bertambahnya jumlah mata air bersih"], kunci: "Banjir saat hujan dan kekeringan saat kemarau", pembahasan: "Tanpa akar pohon penahan air, air hujan langsung meluap menjadi banjir dan tidak tersimpan untuk musim kemarau.", level: "C3", tp: 2 },
+        { tipe: "pg", materi: "Siklus Air", soal: "Tindakan berikut yang mendukung keberlanjutan siklus air bersih di lingkungan sekolah adalah ....", opsi: ["Menutup seluruh halaman sekolah dengan beton", "Membuat taman hijau dan lubang resapan biopori", "Membuang sampah organik ke selokan", "Menyalakan keran kamar mandi sepanjang hari"], kunci: "Membuat taman hijau dan lubang resapan biopori", pembahasan: "Taman hijau dan biopori meningkatkan kemampuan tanah menyerap air hujan menjadi cadangan air bersih.", level: "C2", tp: 2 },
+        { tipe: "bs", materi: "Siklus Air", soal: "Proses penguapan air dari permukaan daun tumbuhan disebut evaporasi, sedangkan dari permukaan laut disebut transpirasi.", opsi: ["Benar", "Salah"], kunci: "Salah", pembahasan: "Kebalikannya: penguapan dari permukaan perairan disebut evaporasi, sedangkan dari tumbuhan disebut transpirasi.", level: "C2", tp: 1 },
+        { tipe: "isian", materi: "Siklus Air", soal: "Jatuhnya titik-titik air dari awan ke permukaan Bumi dalam bentuk hujan disebut ....", opsi: [], kunci: "presipitasi", pembahasan: "Presipitasi merupakan proses turunnya air dari atmosfer ke permukaan Bumi.", level: "C1", tp: 1 },
+        { tipe: "pg", materi: "Bunyi", soal: "Seorang anak menempelkan telinganya ke rel kereta api yang tidak terpakai sementara temannya memukul rel dari jarak 20 meter. Bunyi pukulan terdengar lebih dulu melalui rel besi daripada udara karena ....", opsi: ["Besi menghasilkan bunyi sendiri", "Partikel zat padat lebih rapat sehingga bunyi merambat lebih cepat daripada di gas", "Udara menyerap seluruh gelombang bunyi", "Rel besi memantulkan cahaya matahari"], kunci: "Partikel zat padat lebih rapat sehingga bunyi merambat lebih cepat daripada di gas", pembahasan: "Gelombang bunyi merambat paling cepat pada zat padat karena jarak antarpartikelnya sangat rapat.", level: "C3", tp: 3 },
+        { tipe: "pg", materi: "Bunyi", soal: "Dua astronaut yang memperbaiki satelit di luar angkasa berkomunikasi menggunakan gelombang radio di helm mereka karena ....", opsi: ["Suara mereka terlalu pelan", "Di ruang hampa udara bunyi tidak dapat merambat", "Helm astronaut kedap cahaya", "Suhu luar angkasa membekukan pita suara"], kunci: "Di ruang hampa udara bunyi tidak dapat merambat", pembahasan: "Ruang angkasa merupakan ruang hampa tanpa partikel perantara sehingga gelombang bunyi tidak bisa merambat.", level: "C3", tp: 3 },
+        { tipe: "pg", materi: "Bunyi", soal: "Gedung bioskop menggunakan karpet tebal dan panel busa di dindingnya untuk mencegah terjadinya ....", opsi: ["Gema yang keras", "Gaung yang membuat suara film tidak jelas", "Perambatan bunyi melalui udara", "Getaran pada layar bioskop"], kunci: "Gaung yang membuat suara film tidak jelas", pembahasan: "Bahan lunak dan berpori menyerap gelombang bunyi pantul sehingga tidak terjadi gaung di dalam ruangan tertutup.", level: "C2", tp: 4 },
+        { tipe: "urut", materi: "Bunyi", soal: "Urutkan bagian telinga yang dilalui getaran bunyi mulai dari yang paling luar!", opsi: ["Liang telinga", "Gendang telinga", "Tulang pendengaran", "Koklea (rumah siput)"], kunci: "Liang telinga|Gendang telinga|Tulang pendengaran|Koklea (rumah siput)", pembahasan: "Gelombang bunyi masuk melalui liang telinga, menggetarkan gendang telinga, diteruskan tulang pendengaran, lalu diterima koklea.", level: "C3", tp: 4 },
+        { tipe: "bs", materi: "Bunyi", soal: "Gema adalah bunyi pantul yang terdengar lengkap setelah bunyi asli selesai diucapkan, contohnya saat berteriak di depan tebing tinggi.", opsi: ["Benar", "Salah"], kunci: "Benar", pembahasan: "Jarak tebing yang jauh memberikan jeda waktu sehingga bunyi pantul terdengar utuh sesudah bunyi asli.", level: "C1", tp: 4 },
+        { tipe: "pg", materi: "Cahaya", soal: "Kita dapat melihat buku pelajaran yang ada di atas meja belajar karena ....", opsi: ["Buku memancarkan sinar ke mata kita", "Mata kita menyorotkan cahaya ke arah buku", "Cahaya lampu menyinari buku lalu dipantulkan masuk ke mata kita", "Kertas buku menembus cahaya lampu"], kunci: "Cahaya lampu menyinari buku lalu dipantulkan masuk ke mata kita", pembahasan: "Proses melihat terjadi ketika cahaya yang mengenai benda dipantulkan masuk ke mata dan diterima retina.", level: "C2", tp: 6 },
+        { tipe: "pg", materi: "Cahaya", soal: "Dasar sungai yang berair jernih sering kali tampak lebih dangkal daripada kedalaman sebenarnya. Fenomena ini merupakan bukti bahwa cahaya dapat ....", opsi: ["Merambat lurus", "Dibiaskan", "Diuraikan", "Diserap"], kunci: "Dibiaskan", pembahasan: "Cahaya dari dasar sungai dibelokkan (dibiaskan) saat berpindah dari air ke udara sehingga tampak lebih dangkal.", level: "C3", tp: 5 },
+        { tipe: "pg", materi: "Cahaya", soal: "Pelangi muncul di langit setelah hujan reda karena tetesan air hujan di udara berfungsi menguraikan cahaya putih matahari menjadi ....", opsi: ["Tiga warna dasar", "Tujuh warna spektrum", "Cahaya hitam dan putih", "Bayangan gelap"], kunci: "Tujuh warna spektrum", pembahasan: "Tetesan air hujan membiaskan dan menguraikan cahaya putih matahari menjadi 7 warna spektrum pelangi.", level: "C2", tp: 5 },
+        { tipe: "pg", materi: "Cahaya", soal: "Alat optik yang memanfaatkan cermin cembung untuk memperluas sudut pandang pengemudi kendaraan adalah ....", opsi: ["Periskop kapal selam", "Kaca spion", "Kaca pembesar (lup)", "Cermin rias"], kunci: "Kaca spion", pembahasan: "Cermin cembung menghasilkan bayangan diperkecil dan tegak dengan jangkauan pandang yang luas.", level: "C2", tp: 6 },
+        { tipe: "isian", materi: "Cahaya", soal: "Bagian mata yang berfungsi sebagai layar penangkap bayangan benda sebelum sinyal gambar dikirim ke otak adalah ....", opsi: [], kunci: "retina", pembahasan: "Retina mengandung sel fotoreseptor yang menangkap bayangan dan mengubahnya menjadi impuls saraf ke otak.", level: "C1", tp: 6 }
+      ]
+    };
+
+    // =========================================================================
+    // 3. PENYIMPANAN LOCALSTORAGE ("tirta_v1") & STATE APLIKASI
+    // =========================================================================
+    const STORAGE_KEY = "tirta_v1";
+
+    const DEFAULT_STATE = {
+      student: { name: "", className: "", absen: "", avatar: "tirta" },
+      teacherName: "Budi Santoso, S.Pd.",
+      unlockedAll: false,
+      xp: 0,
+      scores: { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null },
+      finalResult: null, // { total, perMateri: { 'Siklus Air': 80, 'Bunyi': 100, 'Cahaya': 80 }, date }
+      badges: [],
+      meetingProgress: {
+        1: { step: 1, guess: "", conceptRead: {}, labDone: false, labConclusion: "", reflection: { ans: ["", "", ""], mood: "😊" } },
+        2: { step: 1, guess: "", conceptRead: {}, labDone: false, labConclusion: "", reflection: { ans: ["", "", ""], mood: "😊" } },
+        3: { step: 1, guess: "", conceptRead: {}, labDone: false, labConclusion: "", reflection: { ans: ["", "", ""], mood: "😊" } },
+        4: { step: 1, guess: "", conceptRead: {}, labDone: false, labConclusion: "", reflection: { ans: ["", "", ""], mood: "😊" } },
+        5: { step: 1, guess: "", conceptRead: {}, labDone: false, labConclusion: "", reflection: { ans: ["", "", ""], mood: "😊" } },
+        6: { step: 1, guess: "", conceptRead: {}, labDone: false, labConclusion: "", reflection: { ans: ["", "", ""], mood: "😊" } }
+      }
+    };
+
+    let state = loadState();
+    let viewHistory = ["splash"];
+    let currentScreen = "splash";
+    let activeMeeting = 1;
+    let activeStep = 1; // 1:Pemantik, 2:Konsep, 3:Lab, 4:Kuis, 5:Refleksi, 6:Lencana
+    let conceptIndex = 0;
+    let conceptTimerId = null;
+    let conceptSecondsLeft = 5;
+    let typewriterTimerId = null;
+
+    // Audio & Speech
+    let sfxOn = true;
+    let bgmOn = false;
+    let bgmInterval = null;
+    let audioCtx = null;
+
+    // State Lab Virtual
+    let labState = {
+      // P1
+      p1Heat: 50,
+      p1SelectedLabel: null,
+      p1Placed: {}, // zoneKey: label
+      // P2
+      p2Trees: 5, // 0..5
+      p2RainActive: false,
+      p2SelectedActions: [],
+      // P3
+      p3RopeTight: true,
+      p3AirPercent: 100,
+      // P4
+      p4Freq: 440,
+      p4Vol: 60,
+      p4WallDist: "jauh", // dekat | jauh
+      p4SelectedEar: null,
+      p4EarPlaced: {},
+      // P5
+      p5Obj: "bening", // bening | buram | gelap
+      p5MirrorAngle: 45,
+      // P6
+      p6LightOn: true,
+      p6SelectedEye: null,
+      p6EyePlaced: {},
+      p6NewtonSpin: false
+    };
+
+    // State Kuis & Asesmen Akhir
+    let quizState = {
+      isFinal: false,
+      meetingId: 1,
+      items: [],
+      idx: 0,
+      answers: {},
+      checked: {},
+      selectedTouchIdx: null,
+      timerSec: 1200, // 20 menit
+      timerId: null,
+      finished: false,
+      finalScore: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            student: { ...DEFAULT_STATE.student, ...(parsed.student || {}) },
+            scores: { ...DEFAULT_STATE.scores, ...(parsed.scores || {}) },
+            meetingProgress: { ...DEFAULT_STATE.meetingProgress, ...(parsed.meetingProgress || {}) }
+          };
+        }
+      } catch (err) {
+        console.error("Gagal membaca localStorage:", err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Gagal menyimpan localStorage:", err);
+      }
+    }
+
+    function addXP(points) {
+      state.xp = (state.xp || 0) + points;
+      saveState();
+    }
+
+    function getStudentLevel(xp) {
+      if (xp >= 700) return { title: "Juara Tirta", icon: "👑", next: 1000 };
+      if (xp >= 450) return { title: "Ahli Sains", icon: "🔬", next: 700 };
+      if (xp >= 200) return { title: "Ilmuwan Muda", icon: "🧪", next: 450 };
+      return { title: "Penjelajah Pemula", icon: "🌱", next: 200 };
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API (EFEK SUARA & MUSIK LATAR) + WEB SPEECH API (TTS id-ID)
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.15, type = "sine", vol = 0.18) {
+      if (!sfxOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSound(kind) {
+      if (kind === "click") playTone(520, 0.08, "triangle", 0.15);
+      else if (kind === "benar") {
+        playTone(523.25, 0.12, "triangle", 0.2);
+        setTimeout(() => playTone(659.25, 0.12, "triangle", 0.2), 100);
+        setTimeout(() => playTone(783.99, 0.22, "triangle", 0.22), 200);
+      } else if (kind === "salah") {
+        playTone(260, 0.18, "sawtooth", 0.15);
+        setTimeout(() => playTone(210, 0.25, "sawtooth", 0.15), 140);
+      } else if (kind === "lencana") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.2, "triangle", 0.22), i * 110);
+        });
+      }
+    }
+
+    function toggleSfx() {
+      sfxOn = !sfxOn;
+      document.getElementById("btn-sfx").textContent = sfxOn ? "🔊 Efek" : "🔇 Efek";
+      if (sfxOn) playSound("click");
+    }
+
+    function toggleBgm() {
+      bgmOn = !bgmOn;
+      document.getElementById("btn-bgm").textContent = bgmOn ? "🎵 Musik: ON" : "🎵 Musik";
+      if (bgmOn) {
+        const melody = [261.6, 329.6, 392.0, 523.3, 392.0, 329.6];
+        let step = 0;
+        bgmInterval = setInterval(() => {
+          if (!bgmOn) return;
+          try {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(melody[step % melody.length], ctx.currentTime);
+            gain.gain.setValueAtTime(0.04, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.45);
+            step++;
+          } catch (e) {}
+        }, 650);
+      } else {
+        clearInterval(bgmInterval);
+      }
+    }
+
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showModal("🔈", "Fitur Suara Tidak Tersedia", "Browser yang kamu gunakan belum mendukung pembacaan teks otomatis.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "id-ID";
+        utter.rate = 0.96;
+        utter.pitch = 1.08;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    function changeFontSize(delta) {
+      playSound("click");
+      const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")) || 1;
+      const next = Math.min(1.3, Math.max(0.85, +(cur + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", next);
+    }
+
+    // =========================================================================
+    // 5. HELPER GAMBAR ASET + FALLBACK EMOJI (PROMPT 3A)
+    // =========================================================================
+    function renderAssetImg(fileName, fallbackEmoji, sizePx = 96, extraClass = "") {
+      return `
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:${sizePx}px; height:${sizePx}px; flex-shrink:0;" class="${extraClass}">
+          <img src="aset/${fileName}" alt="${fileName}" style="width:100%; height:100%; object-fit:contain;"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+          <span style="display:none; font-size:${Math.round(sizePx * 0.65)}px; line-height:1;" aria-hidden="true">${fallbackEmoji}</span>
+        </span>
+      `;
+    }
+
+    // =========================================================================
+    // 6. NAVIGASI LAYAR APLIKASI
+    // =========================================================================
+    function cleanupTimers() {
+      clearInterval(conceptTimerId);
+      clearInterval(typewriterTimerId);
+      clearInterval(quizState.timerId);
+      stopSpeech();
+    }
+
+    function navigate(screen, pushHist = true) {
+      cleanupTimers();
+      playSound("click");
+      currentScreen = screen;
+      if (pushHist && viewHistory[viewHistory.length - 1] !== screen) {
+        viewHistory.push(screen);
+      }
+
+      const topbar = document.getElementById("main-topbar");
+      topbar.style.display = screen === "splash" ? "none" : "block";
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const activeNav = document.getElementById("nav-" + screen);
+      if (activeNav) activeNav.classList.add("active");
+
+      const main = document.getElementById("app-main");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (screen === "splash") main.innerHTML = renderSplash();
+      else if (screen === "login") main.innerHTML = renderLogin();
+      else if (screen === "peta") main.innerHTML = renderPeta();
+      else if (screen === "pertemuan") renderPertemuanScreen();
+      else if (screen === "asesmen") startFinalAssessment();
+      else if (screen === "profil") main.innerHTML = renderProfil();
+      else if (screen === "laporan") main.innerHTML = renderLaporan();
+      else if (screen === "guru") main.innerHTML = renderMenuGuru();
+    }
+
+    function goBack() {
+      if (viewHistory.length > 1) {
+        viewHistory.pop();
+        const prev = viewHistory[viewHistory.length - 1];
+        navigate(prev, false);
+      } else {
+        navigate("peta", false);
+      }
+    }
+
+    // =========================================================================
+    // 7. LAYAR (A) SPLASH & (B) LOGIN SEDERHANA
+    // =========================================================================
+    function renderSplash() {
+      const hasStudent = Boolean(state.student.name);
+      return `
+        <section class="glossy-card anim-fade" style="margin-top:1.5rem; text-align:center; padding:2.5rem 1.5rem; background:linear-gradient(160deg, rgba(255,255,255,0.96) 0%, rgba(224,242,254,0.95) 60%, rgba(254,249,195,0.95) 100%);">
+          <div style="display:flex; justify-content:center; align-items:flex-end; gap:1rem; margin-bottom:1rem;">
+            ${renderAssetImg("maskot-gema.png", "🦇", 90, "anim-bounce")}
+            ${renderAssetImg("tirta-melambai.png", "💧", 135, "anim-bounce")}
+            ${renderAssetImg("maskot-sinar.png", "✨", 90, "anim-bounce")}
+          </div>
+          <span style="display:inline-block; background:#e0f2fe; color:#0369a1; padding:0.35rem 1rem; border-radius:999px; font-weight:800; font-size:0.95rem; margin-bottom:0.5rem;">
+            Media Pembelajaran Interaktif IPAS Kelas 5 SD
+          </span>
+          <h1 style="font-size:clamp(2rem, 5vw, 3.2rem); margin:0.25rem 0 0.75rem; color:#0c4a6e; line-height:1.15;">
+            Petualangan Sains Tirta
+          </h1>
+          <p style="max-width:620px; margin:0 auto 1.75rem; font-size:1.1rem; color:#334155; font-weight:600;">
+            Ayo menjelajahi misteri <strong>Siklus Air</strong>, <strong>Gelombang Bunyi</strong>, dan <strong>Sifat Cahaya</strong> bersama Tirta, Gema, dan Sinar!
+          </p>
+          <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+            <button class="btn-glossy btn-sky" style="font-size:1.25rem; padding:0.9rem 2.2rem;" onclick="navigate('${hasStudent ? "peta" : "login"}')">
+              ▶️ ${hasStudent ? "Lanjutkan Petualangan" : "Mulai Petualangan"}
+            </button>
+            ${hasStudent ? `<button class="btn-glossy btn-light" onclick="navigate('login')">✏️ Ganti Siswa</button>` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLogin() {
+      const avatars = [
+        { id: "tirta", label: "Tirta (Tetes Air)", file: "tirta-melambai.png", emoji: "💧" },
+        { id: "gema", label: "Gema (Kelelawar)", file: "maskot-gema.png", emoji: "🦇" },
+        { id: "sinar", label: "Sinar (Kunang-kunang)", file: "maskot-sinar.png", emoji: "✨" }
+      ];
+      return `
+        <section class="glossy-card anim-fade" style="max-width:620px; margin:1rem auto;">
+          <div style="text-align:center; margin-bottom:1.25rem;">
+            <h2 style="margin:0; font-size:1.75rem; color:#0c4a6e;">🧑‍🎓 Kartu Identitas Penjelajah</h2>
+            <p style="margin:0.25rem 0 0; color:#475569;">Lengkapi datamu agar nilai dan sertifikatmu tercatat dengan benar.</p>
+          </div>
+
+          <div style="display:grid; gap:1rem;">
+            <div>
+              <label for="in-nama" style="font-weight:800; display:block; margin-bottom:0.35rem;">Nama Lengkap Siswa</label>
+              <input id="in-nama" class="input-kid" type="text" placeholder="Contoh: Aisyah Putri" value="${escapeHtml(state.student.name)}" />
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="in-kelas" style="font-weight:800; display:block; margin-bottom:0.35rem;">Kelas</label>
+                <input id="in-kelas" class="input-kid" type="text" placeholder="Contoh: 5A" value="${escapeHtml(state.student.className)}" />
+              </div>
+              <div>
+                <label for="in-absen" style="font-weight:800; display:block; margin-bottom:0.35rem;">Nomor Absen</label>
+                <input id="in-absen" class="input-kid" type="number" min="1" max="60" placeholder="Contoh: 12" value="${escapeHtml(state.student.absen)}" />
+              </div>
+            </div>
+
+            <div>
+              <span style="font-weight:800; display:block; margin-bottom:0.5rem;">Pilih Avatar Pendampingmu:</span>
+              <div class="grid-3">
+                ${avatars.map(av => {
+                  const sel = state.student.avatar === av.id;
+                  return `
+                    <button type="button" onclick="selectAvatar('${av.id}')"
+                      style="min-height:110px; border-radius:22px; border:3px solid ${sel ? "#0284c7" : "#cbd5e1"}; background:${sel ? "#e0f2fe" : "#ffffff"}; padding:0.75rem; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.35rem; font-family:var(--font-main); font-weight:800;">
+                      ${renderAssetImg(av.file, av.emoji, 58)}
+                      <span style="font-size:0.9rem; color:#0f172a;">${av.label}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <button class="btn-glossy btn-emerald" style="width:100%; margin-top:0.5rem; font-size:1.15rem;" onclick="submitLogin()">
+              🚀 Simpan & Masuk ke Peta Pulau
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function selectAvatar(id) {
+      playSound("click");
+      state.student.avatar = id;
+      document.getElementById("app-main").innerHTML = renderLogin();
+    }
+
+    function submitLogin() {
+      const nama = document.getElementById("in-nama").value.trim();
+      const kelas = document.getElementById("in-kelas").value.trim();
+      const absen = document.getElementById("in-absen").value.trim();
+      if (!nama || !kelas || !absen) {
+        playSound("salah");
+        showModal("📝", "Data Belum Lengkap", "Mohon isi Nama Lengkap, Kelas, dan Nomor Absenmu terlebih dahulu ya!");
+        return;
+      }
+      state.student.name = nama;
+      state.student.className = kelas;
+      state.student.absen = absen;
+      saveState();
+      playSound("benar");
+      navigate("peta");
+    }
+
+    // =========================================================================
+    // 8. LAYAR (C) PETA PETUALANGAN (6 PULAU + ASESMEN AKHIR)
+    // =========================================================================
+    function isUnlocked(id) {
+      if (state.unlockedAll) return true;
+      if (id === 1) return true;
+      const prev = state.scores[id - 1];
+      return prev !== null && prev >= 70;
+    }
+
+    function isFinalAvailable() {
+      if (state.unlockedAll) return true;
+      return [1, 2, 3, 4, 5, 6].every(id => state.scores[id] !== null && state.scores[id] >= 70);
+    }
+
+    function getStars(score) {
+      if (score === null || score < 70) return 0;
+      if (score === 100) return 3;
+      if (score >= 85) return 2;
+      return 1;
+    }
+
+    function renderPeta() {
+      const lvl = getStudentLevel(state.xp);
+      const islands = DATA_MATERI.pertemuan.map(p => {
+        const open = isUnlocked(p.id);
+        const sc = state.scores[p.id];
+        const stars = getStars(sc);
+        const prog = state.meetingProgress[p.id] || { step: 1 };
+        const hasBadge = state.badges.includes(p.id);
+
+        return `
+          <article class="glossy-card" style="display:flex; flex-direction:column; justify-content:space-between; opacity:${open ? "1" : "0.78"}; background:${open ? "rgba(255,255,255,0.96)" : "#f1f5f9"};">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+                <span style="background:#0284c7; color:#ffffff; padding:0.25rem 0.85rem; border-radius:999px; font-weight:800; font-size:0.88rem;">
+                  Pulau ${p.id} • ${p.materi}
+                </span>
+                ${open
+                  ? `<span style="font-size:1.25rem;" aria-label="Perolehan ${stars} dari 3 bintang">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</span>`
+                  : renderAssetImg("ui-gembok.png", "🔒", 34)
+                }
+              </div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.25rem; color:#0f172a;">${p.judul}</h3>
+              <p style="margin:0 0 0.8rem; font-size:0.92rem; color:#475569;">${p.tp[0]}</p>
+            </div>
+
+            <div>
+              <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:0.5rem 0.75rem; font-size:0.88rem; font-weight:700; margin-bottom:0.8rem; display:flex; justify-content:space-between;">
+                <span>Lencana: ${p.lencana.emoji} ${p.lencana.nama}</span>
+                <span style="color:${hasBadge ? "#059669" : "#64748b"};">${hasBadge ? "✅ Diraih" : `Tahap ${prog.step}/6`}</span>
+              </div>
+              ${open
+                ? `<button class="btn-glossy ${sc >= 70 ? "btn-emerald" : "btn-sky"}" style="width:100%;" onclick="openMeeting(${p.id})">
+                    ${sc >= 70 ? "🔄 Jelajahi Lagi" : `🚀 Lanjutkan (Tahap ${prog.step}/6)`}
+                  </button>`
+                : `<button class="btn-glossy btn-light" style="width:100%;" disabled>
+                    🔒 Selesaikan Pulau ${p.id - 1} (Skor ≥ 70)
+                  </button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const finalReady = isFinalAvailable();
+
+      return `
+        <section class="anim-fade" style="display:grid; gap:1.25rem;">
+          <!-- Banner Status Penjelajah & XP -->
+          <div class="glossy-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; background:linear-gradient(120deg, #e0f2fe 0%, #ffffff 55%, #fef9c3 100%);">
+            <div style="display:flex; align-items:center; gap:1rem;">
+              ${renderAssetImg("tirta-melambai.png", "💧", 76, "anim-bounce")}
+              <div>
+                <h2 style="margin:0; font-size:1.45rem; color:#0c4a6e;">Halo, ${escapeHtml(state.student.name)}! (Kelas ${escapeHtml(state.student.className)})</h2>
+                <p style="margin:0.2rem 0 0; font-weight:700; color:#334155;">
+                  Pangkat: <span style="color:#0284c7;">${lvl.icon} ${lvl.title}</span> • XP: <strong>${state.xp}</strong> • Lencana: <strong>${state.badges.length}/6</strong>
+                </p>
+              </div>
+            </div>
+            <button class="btn-tts" onclick="speakText('Halo ${escapeHtml(state.student.name)}! Pilih pulau yang sudah terbuka untuk mulai petualangan sainsmu.')">
+              🔊 Dengarkan
+            </button>
+          </div>
+
+          <!-- Grid 6 Pulau Pertemuan -->
+          <div class="grid-3">
+            ${islands}
+          </div>
+
+          <!-- Pulau Puncak: Asesmen Akhir -->
+          <div class="glossy-card" style="background:linear-gradient(120deg, #fef3c7 0%, #fffbeb 50%, #ffedd5 100%); border-color:#fcd34d; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="display:flex; align-items:center; gap:1rem;">
+              ${renderAssetImg("ui-piala.png", "🏆", 76)}
+              <div>
+                <span style="background:#d97706; color:#ffffff; padding:0.2rem 0.75rem; border-radius:999px; font-size:0.82rem; font-weight:800;">TANTANGAN PUNCAK</span>
+                <h3 style="margin:0.25rem 0; font-size:1.4rem; color:#78350f;">Asesmen Akhir (15 Soal • 20 Menit)</h3>
+                <p style="margin:0; font-size:0.95rem; color:#92400e;">Selesaikan seluruh Pulau 1–6 untuk membuka Asesmen Akhir dan mencetak Sertifikat Kelulusan!</p>
+              </div>
+            </div>
+            ${finalReady
+              ? `<button class="btn-glossy btn-amber" onclick="navigate('asesmen')">🏆 Mulai Asesmen Akhir</button>`
+              : `<button class="btn-glossy btn-light" disabled>🔒 Selesaikan Pulau 1–6 Dahulu</button>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 9. MESIN PERTEMUAN 6 TAHAP (PROMPT 3B)
+    // =========================================================================
+    function openMeeting(id) {
+      activeMeeting = id;
+      const prog = state.meetingProgress[id] || { step: 1 };
+      activeStep = prog.step || 1;
+      conceptIndex = 0;
+      navigate("pertemuan");
+    }
+
+    function setMeetingStep(stepNum) {
+      cleanupTimers();
+      playSound("click");
+      activeStep = stepNum;
+      if (stepNum > (state.meetingProgress[activeMeeting].step || 1)) {
+        state.meetingProgress[activeMeeting].step = stepNum;
+        saveState();
+      }
+      renderPertemuanScreen();
+    }
+
+    function renderPertemuanScreen() {
+      const p = DATA_MATERI.pertemuan.find(item => item.id === activeMeeting);
+      const prog = state.meetingProgress[activeMeeting];
+      const steps = [
+        { num: 1, label: "1. Pemantik" },
+        { num: 2, label: "2. Konsep" },
+        { num: 3, label: "3. Lab Virtual" },
+        { num: 4, label: "4. Kuis" },
+        { num: 5, label: "5. Refleksi" },
+        { num: 6, label: "6. Lencana" }
+      ];
+
+      const stepperHtml = `
+        <div class="stepper-bar" role="navigation" aria-label="Tahapan Pertemuan">
+          ${steps.map(s => {
+            const isCur = s.num === activeStep;
+            const isDone = s.num < (prog.step || 1);
+            return `<button class="step-pill ${isCur ? "current" : isDone ? "done" : ""}" onclick="setMeetingStep(${s.num})">${isDone ? "✅ " : ""}${s.label}</button>`;
+          }).join("")}
+        </div>
+      `;
+
+      const main = document.getElementById("app-main");
+      main.innerHTML = `
+        <section class="anim-fade">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <div>
+              <span style="font-size:0.9rem; font-weight:800; color:#0369a1;">PERTEMUAN ${p.id} • ${p.materi.toUpperCase()}</span>
+              <h2 style="margin:0; font-size:1.55rem; color:#0f172a;">${p.judul}</h2>
+            </div>
+            <button class="btn-glossy btn-light" onclick="navigate('peta')">🗺️ Simpan & Keluar ke Peta</button>
+          </div>
+          ${stepperHtml}
+          <div id="meeting-stage-body"></div>
+        </section>
+      `;
+
+      const stage = document.getElementById("meeting-stage-body");
+      if (activeStep === 1) renderStage1Pemantik(p, stage);
+      else if (activeStep === 2) renderStage2Konsep(p, stage);
+      else if (activeStep === 3) renderStage3Lab(p, stage);
+      else if (activeStep === 4) startMeetingQuiz(p, stage);
+      else if (activeStep === 5) renderStage5Refleksi(p, stage);
+      else if (activeStep === 6) renderStage6Lencana(p, stage);
+    }
+
+    // --- TAHAP 1: PEMANTIK (TYPEWRITER + DUGAAN AWAL) ---
+    function renderStage1Pemantik(p, container) {
+      const prog = state.meetingProgress[p.id];
+      const maskotFile = p.pemantik.maskot === "Gema" ? "maskot-gema.png" : p.pemantik.maskot === "Sinar" ? "maskot-sinar.png" : "tirta-berpikir.png";
+      const maskotEmoji = p.pemantik.maskot === "Gema" ? "🦇" : p.pemantik.maskot === "Sinar" ? "✨" : "💧";
+
+      container.innerHTML = `
+        <div class="glossy-card" style="display:grid; gap:1.25rem;">
+          <div style="background:#e0f2fe; border-radius:20px; padding:1rem;">
+            <strong style="color:#0369a1;">🎯 Tujuan Pembelajaran:</strong>
+            <ul style="margin:0.4rem 0 0; padding-left:1.25rem;">
+              ${p.tp.map(t => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem;">
+            <div style="text-align:center;">
+              ${renderAssetImg(maskotFile, maskotEmoji, 115, "anim-bounce")}
+              <div style="font-weight:800; color:#0369a1;">${p.pemantik.maskot}</div>
+            </div>
+            <div class="speech-bubble" style="flex:1; min-width:260px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <span style="font-weight:800; color:#0284c7;">Cerita Pemantik</span>
+                <button class="btn-tts" onclick="speakText('${escapeQuotes(p.pemantik.teks + " " + p.pemantik.pertanyaan)}')">🔊 Dengarkan</button>
+              </div>
+              <p id="typewriter-text" style="margin:0; font-size:1.08rem; color:#0f172a; min-height:4.5rem;"></p>
+            </div>
+          </div>
+
+          <div style="background:#fef9c3; border:3px solid #fde047; border-radius:22px; padding:1.25rem;">
+            <label for="guess-input" style="font-weight:800; font-size:1.1rem; color:#854d0e; display:block; margin-bottom:0.5rem;">
+              🤔 Pertanyaan Pemantik: ${p.pemantik.pertanyaan}
+            </label>
+            <textarea id="guess-input" class="input-kid" rows="2" placeholder="Tuliskan dugaan awalmu di sini...">${escapeHtml(prog.guess || "")}</textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn-glossy btn-sky" onclick="saveGuessAndNext(${p.id})">Simpan Dugaan & Lanjut Konsep ➡️</button>
+          </div>
+        </div>
+      `;
+
+      // Animasi Typewriter
+      const targetEl = document.getElementById("typewriter-text");
+      const fullStr = p.pemantik.teks;
+      let i = 0;
+      targetEl.textContent = "";
+      typewriterTimerId = setInterval(() => {
+        targetEl.textContent += fullStr.charAt(i);
+        i++;
+        if (i >= fullStr.length) clearInterval(typewriterTimerId);
+      }, 18);
+    }
+
+    function saveGuessAndNext(id) {
+      const val = document.getElementById("guess-input").value.trim();
+      if (!val) {
+        playSound("salah");
+        showModal("💭", "Tuliskan Dugaanmu Dulu", "Ayo ketik dugaan awalmu walau singkat! Tidak ada jawaban salah pada dugaan awal.");
+        return;
+      }
+      state.meetingProgress[id].guess = val;
+      saveState();
+      setMeetingStep(2);
+    }
+
+    // --- TAHAP 2: JELAJAH KONSEP (TIMER BACA 5 DETIK + TTS + XP) ---
+    function renderStage2Konsep(p, container) {
+      const total = p.konsep.length;
+      const item = p.konsep[conceptIndex];
+      const prog = state.meetingProgress[p.id];
+      const alreadyRead = Boolean(prog.conceptRead[conceptIndex]);
+
+      container.innerHTML = `
+        <div class="glossy-card" style="display:grid; gap:1.25rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span style="background:#e0f2fe; color:#0369a1; padding:0.35rem 1rem; border-radius:999px; font-weight:800;">
+              Kartu Konsep ${conceptIndex + 1} dari ${total}
+            </span>
+            <div style="display:flex; gap:0.4rem;">
+              ${p.konsep.map((_, idx) => `
+                <span style="width:14px; height:14px; border-radius:999px; background:${idx === conceptIndex ? "#0284c7" : prog.conceptRead[idx] ? "#10b981" : "#cbd5e1"}; display:inline-block;"></span>
+              `).join("")}
+            </div>
+            <button class="btn-tts" onclick="speakText('${escapeQuotes(item.judul + ". " + item.teks)}')">🔊 Bacakan</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem; background:#f8fafc; border:3px solid #e0f2fe; border-radius:24px; padding:1.5rem;">
+            <div style="margin:0 auto; background:#ffffff; border-radius:24px; padding:1rem; border:2px solid #bae6fd;">
+              ${renderAssetImg(item.gambar, item.emoji, 130)}
+            </div>
+            <div style="flex:1; min-width:250px;">
+              <h3 style="margin:0 0 0.6rem; font-size:1.5rem; color:#0c4a6e;">${item.judul}</h3>
+              <p style="margin:0; font-size:1.15rem; color:#1e293b; line-height:1.6;">${item.teks}</p>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <button class="btn-glossy btn-light" ${conceptIndex === 0 ? "disabled" : ""} onclick="prevConcept(${p.id})">⬅️ Sebelumnya</button>
+            <button id="btn-concept-next" class="btn-glossy btn-sky" ${alreadyRead ? "" : "disabled"} onclick="nextConcept(${p.id})">
+              ${alreadyRead
+                ? (conceptIndex < total - 1 ? "Lanjut Kartu Berikutnya ➡️" : "🧪 Masuk ke Lab Virtual ➡️")
+                : "⏳ Baca dahulu (5 detik)..."}
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (!alreadyRead) {
+        conceptSecondsLeft = 5;
+        const btn = document.getElementById("btn-concept-next");
+        conceptTimerId = setInterval(() => {
+          conceptSecondsLeft--;
+          if (conceptSecondsLeft > 0) {
+            if (btn) btn.textContent = `⏳ Baca dahulu (${conceptSecondsLeft} detik)...`;
+          } else {
+            clearInterval(conceptTimerId);
+            state.meetingProgress[p.id].conceptRead[conceptIndex] = true;
+            addXP(10); // +10 XP membaca konsep (Prompt 3D)
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = conceptIndex < total - 1 ? "Lanjut Kartu Berikutnya ➡️" : "🧪 Masuk ke Lab Virtual ➡️";
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function prevConcept(id) {
+      cleanupTimers();
+      playSound("click");
+      if (conceptIndex > 0) conceptIndex--;
+      renderPertemuanScreen();
+    }
+
+    function nextConcept(id) {
+      cleanupTimers();
+      playSound("click");
+      const p = DATA_MATERI.pertemuan.find(item => item.id === id);
+      if (conceptIndex < p.konsep.length - 1) {
+        conceptIndex++;
+        renderPertemuanScreen();
+      } else {
+        setMeetingStep(3);
+      }
+    }
+
+    // =========================================================================
+    // 10. TAHAP 3: LAB VIRTUAL INTERAKTIF P1–P6 (PROMPT 3C)
+    // =========================================================================
+    function renderStage3Lab(p, container) {
+      const labInfo = p.lab[0];
+      const prog = state.meetingProgress[p.id];
+      let simHtml = "";
+
+      if (p.id === 1) simHtml = buildLab1Html();
+      else if (p.id === 2) simHtml = buildLab2Html();
+      else if (p.id === 3) simHtml = buildLab3Html();
+      else if (p.id === 4) simHtml = buildLab4Html();
+      else if (p.id === 5) simHtml = buildLab5Html();
+      else if (p.id === 6) simHtml = buildLab6Html();
+
+      container.innerHTML = `
+        <div class="glossy-card" style="display:grid; gap:1.25rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <div>
+              <span style="background:#d1fae5; color:#065f46; padding:0.25rem 0.85rem; border-radius:999px; font-weight:800; font-size:0.88rem;">🧪 LAB VIRTUAL INTERAKTIF</span>
+              <h3 style="margin:0.25rem 0 0; font-size:1.4rem; color:#0f172a;">${labInfo.judul}</h3>
+            </div>
+            <button class="btn-tts" onclick="speakText('${escapeQuotes(labInfo.instruksi)}')">🔊 Instruksi Suara</button>
+          </div>
+
+          <div style="background:#f0f9ff; border-left:5px solid #0284c7; padding:0.9rem 1.1rem; border-radius:16px;">
+            <strong>👀 Tugas Coba dan Amati:</strong> ${labInfo.instruksi}
+          </div>
+
+          ${simHtml}
+
+          <div style="background:#fef9c3; border:3px solid #fde047; border-radius:20px; padding:1.1rem;">
+            <label for="lab-conclusion-in" style="font-weight:800; color:#854d0e; display:block; margin-bottom:0.4rem;">
+              ✍️ Pertanyaan Kesimpulan Pendek: Apa yang kamu temukan dari percobaan di atas?
+            </label>
+            <input id="lab-conclusion-in" class="input-kid" type="text" placeholder="Tuliskan kesimpulan singkatmu..." value="${escapeHtml(prog.labConclusion || "")}" />
+          </div>
+
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <button class="btn-glossy btn-light" onclick="setMeetingStep(2)">⬅️ Kembali ke Konsep</button>
+            <button class="btn-glossy btn-emerald" onclick="completeLabAndNext(${p.id})">✅ Simpan Lab (+20 XP) & Mulai Kuis ➡️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function completeLabAndNext(id) {
+      const concl = document.getElementById("lab-conclusion-in").value.trim();
+      if (!concl) {
+        playSound("salah");
+        showModal("🔬", "Tuliskan Kesimpulanmu", "Ketik kesimpulan singkat dari hasil pengamatanmu di Lab Virtual sebelum lanjut ke Kuis ya!");
+        return;
+      }
+      if (!state.meetingProgress[id].labDone) {
+        state.meetingProgress[id].labDone = true;
+        addXP(20); // +20 XP menyelesaikan lab (Prompt 3D)
+      }
+      state.meetingProgress[id].labConclusion = concl;
+      saveState();
+      setMeetingStep(4);
+    }
+
+    // --- LAB P1: SIKLUS AIR (SLIDER PANAS MATAHARI + SERET/SENTUH 5 LABEL) ---
+    function buildLab1Html() {
+      const heat = labState.p1Heat;
+      const labels = ["Evaporasi", "Transpirasi", "Kondensasi", "Presipitasi", "Infiltrasi"];
+      const zones = [
+        { key: "laut", hint: "1. Air laut menguap kena panas matahari", ans: "Evaporasi" },
+        { key: "pohon", hint: "2. Uap air keluar dari daun tumbuhan", ans: "Transpirasi" },
+        { key: "awan", hint: "3. Uap air mendingin membentuk awan", ans: "Kondensasi" },
+        { key: "hujan", hint: "4. Titik air awan jatuh menjadi hujan", ans: "Presipitasi" },
+        { key: "tanah", hint: "5. Air hujan meresap ke dalam tanah", ans: "Infiltrasi" }
+      ];
+      const evapDur = (3.2 - (heat / 100) * 2.2).toFixed(1);
+
+      return `
+        <div style="background:#e0f2fe; border-radius:22px; padding:1rem; border:2px solid #7dd3fc;">
+          <div style="margin-bottom:0.75rem;">
+            <label for="p1-heat-slider" style="font-weight:800; color:#b45309; display:flex; justify-content:space-between;">
+              <span>☀️ Pengatur Panas Matahari (Kecepatan Penguapan)</span>
+              <span>${heat}% (Waktu uap naik: ${evapDur} dtk)</span>
+            </label>
+            <input id="p1-heat-slider" type="range" min="10" max="100" value="${heat}" style="width:100%; height:36px; cursor:pointer;"
+              oninput="labState.p1Heat = Number(this.value); renderPertemuanScreen();" />
+          </div>
+
+          <!-- Diagram Animasi SVG Siklus Air -->
+          <svg viewBox="0 0 600 220" style="width:100%; height:auto; border-radius:18px; background:linear-gradient(180deg, #38bdf8 0%, #bae6fd 70%, #86efac 70%, #15803d 100%); display:block; margin-bottom:1rem;" role="img" aria-label="Diagram animasi siklus air">
+            <!-- Matahari berdenyut sesuai slider -->
+            <circle cx="70" cy="52" r="${20 + heat * 0.16}" fill="#fde047" />
+            <!-- Gunung & Sungai -->
+            <polygon points="340,165 460,55 585,165" fill="#166534" />
+            <path d="M440,120 Q400,155 240,175 L240,220 L0,220 L0,165 L250,165 Z" fill="#0284c7" />
+            <!-- Pohon -->
+            <rect x="330" y="135" width="10" height="30" fill="#78350f" />
+            <circle cx="335" cy="125" r="20" fill="#22c55e" />
+            <!-- Awan -->
+            <g fill="#ffffff">
+              <circle cx="240" cy="48" r="22" /><circle cx="265" cy="42" r="26" /><circle cx="292" cy="48" r="20" />
+            </g>
+            <!-- Panah Uap Naik (Kecepatan berubah sesuai slider panas) -->
+            <g stroke="#ffffff" stroke-width="3" stroke-dasharray="6,4">
+              <line x1="120" y1="155" x2="180" y2="75">
+                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="${evapDur}s" repeatCount="indefinite" />
+              </line>
+              <line x1="335" y1="105" x2="295" y2="68">
+                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="${evapDur}s" repeatCount="indefinite" />
+              </line>
+            </g>
+            <!-- Hujan Turun -->
+            <g stroke="#e0f2fe" stroke-width="3">
+              <line x1="430" y1="75" x2="420" y2="115" />
+              <line x1="455" y1="70" x2="445" y2="110" />
+              <line x1="480" y1="78" x2="470" y2="118" />
+            </g>
+            <!-- Label Diagram -->
+            <text x="20" y="198" fill="#ffffff" font-weight="bold" font-size="14">1. Laut (Evaporasi)</text>
+            <text x="275" y="185" fill="#ffffff" font-weight="bold" font-size="13">2. Hutan (Transpirasi)</text>
+            <text x="210" y="20" fill="#0c4a6e" font-weight="bold" font-size="14">3. Awan (Kondensasi)</text>
+            <text x="415" y="42" fill="#0c4a6e" font-weight="bold" font-size="14">4. Hujan (Presipitasi)</text>
+            <text x="430" y="198" fill="#fef08a" font-weight="bold" font-size="14">5. Tanah (Infiltrasi)</text>
+          </svg>
+
+          <!-- Pilihan Label Seret / Sentuh -->
+          <p style="font-weight:800; margin:0 0 0.5rem;">Pasangkan Label Tahapan (Seret atau Ketuk Label lalu Ketuk Kotak Tujuan):</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+            ${labels.map(lbl => {
+              const sel = labState.p1SelectedLabel === lbl;
+              return `
+                <div draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${lbl}')"
+                  onclick="labState.p1SelectedLabel='${lbl}'; renderPertemuanScreen();"
+                  class="drag-item ${sel ? "selected-touch" : ""}" style="padding:0.45rem 0.9rem; min-height:48px;">
+                  🏷️ ${lbl}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="display:grid; gap:0.5rem;">
+            ${zones.map(z => {
+              const placed = labState.p1Placed[z.key];
+              const ok = placed === z.ans;
+              return `
+                <div class="drop-zone"
+                  ondragover="event.preventDefault()"
+                  ondrop="placeP1Label('${z.key}', event.dataTransfer.getData('text/plain'), '${z.ans}')"
+                  onclick="if(labState.p1SelectedLabel) placeP1Label('${z.key}', labState.p1SelectedLabel, '${z.ans}')">
+                  <span>${z.hint}</span>
+                  <span style="padding:0.25rem 0.75rem; border-radius:12px; background:${placed ? (ok ? "#10b981" : "#f43f5e") : "#ffffff"}; color:${placed ? "#ffffff" : "#64748b"};">
+                    ${placed ? (ok ? "✅ " + placed : "❌ " + placed + " (Coba lagi)") : "Ketuk / Taruh Label"}
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function placeP1Label(zoneKey, label, correctAns) {
+      if (!label) return;
+      labState.p1Placed[zoneKey] = label;
+      labState.p1SelectedLabel = null;
+      if (label === correctAns) playSound("benar");
+      else playSound("salah");
+      renderPertemuanScreen();
+    }
+
+    // --- LAB P2: MENJAGA AIR (BUKIT POHON VS BANJIR + KARTU AKSI HEMAT AIR) ---
+    function buildLab2Html() {
+      const trees = labState.p2Trees;
+      const infiltrasiPct = trees * 18 + 5;
+      const runoffPct = 100 - infiltrasiPct;
+      const actions = [
+        { id: "keran", text: "Menutup keran saat menyikat gigi", score: +25 },
+        { id: "biopori", text: "Membuat lubang biopori di halaman", score: +30 },
+        { id: "selang", text: "Mencuci motor dengan selang terbuka terus", score: -20 },
+        { id: "sampah", text: "Membuang sampah ke selokan sekolah", score: -25 }
+      ];
+      const totalActionScore = labState.p2SelectedActions.reduce((acc, id) => {
+        const found = actions.find(a => a.id === id);
+        return acc + (found ? found.score : 0);
+      }, 0);
+
+      return `
+        <div style="background:#ecfdf5; border-radius:22px; padding:1rem; border:2px solid #6ee7b7; display:grid; gap:1rem;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <button class="btn-glossy btn-rose" ${trees <= 0 ? "disabled" : ""} onclick="labState.p2Trees--; playSound('salah'); renderPertemuanScreen();">🪓 Tebang Pohon</button>
+            <button class="btn-glossy btn-emerald" ${trees >= 5 ? "disabled" : ""} onclick="labState.p2Trees++; playSound('benar'); renderPertemuanScreen();">🌳 Tanam Pohon</button>
+            <button class="btn-glossy btn-sky" onclick="labState.p2RainActive=!labState.p2RainActive; playSound('click'); renderPertemuanScreen();">
+              ${labState.p2RainActive ? "☀️ Hentikan Hujan" : "🌧️ Turunkan Hujan"}
+            </button>
+          </div>
+
+          <svg viewBox="0 0 600 180" style="width:100%; height:auto; border-radius:16px; background:#bae6fd;" role="img" aria-label="Simulasi bukit hutan dan air tanah">
+            <!-- Bukit -->
+            <path d="M0,150 Q180,35 380,145 L600,145 L600,180 L0,180 Z" fill="#78350f" />
+            <!-- Lapisan Air Tanah -->
+            <rect x="0" y="${180 - infiltrasiPct * 0.35}" width="600" height="${infiltrasiPct * 0.35}" fill="#0284c7" opacity="0.85" />
+            <!-- Banjir Permukaan di Lembah Kanan -->
+            <rect x="380" y="${145 - runoffPct * 0.25}" width="220" height="${runoffPct * 0.25}" fill="#38bdf8" />
+            <!-- Pohon di Bukit -->
+            ${Array.from({ length: trees }).map((_, i) => `
+              <g transform="translate(${70 + i * 52}, ${105 - (i === 2 ? 22 : i * 4)})">
+                <rect x="-4" y="0" width="8" height="22" fill="#451a03" />
+                <circle cx="0" cy="-8" r="18" fill="#16a34a" />
+              </g>
+            `).join("")}
+            ${labState.p2RainActive ? `<text x="200" y="30" fill="#0369a1" font-weight="bold" font-size="16">🌧️🌧️🌧️ Hujan Turun! 🌧️🌧️🌧️</text>` : ""}
+            <text x="16" y="172" fill="#ffffff" font-weight="bold" font-size="13">💧 Air Meresap (Infiltrasi): ${infiltrasiPct}%</text>
+            <text x="385" y="135" fill="#0f172a" font-weight="bold" font-size="13">🌊 Banjir Run-Off: ${runoffPct}%</text>
+          </svg>
+
+          <div>
+            <p style="font-weight:800; margin:0 0 0.5rem;">Pilih Kartu Aksi Hemat Air (Skor Dampakmu: <span style="color:#047857;">${totalActionScore} Poin</span>):</p>
+            <div class="grid-2">
+              ${actions.map(act => {
+                const active = labState.p2SelectedActions.includes(act.id);
+                return `
+                  <button type="button" onclick="toggleP2Action('${act.id}', ${act.score})"
+                    style="min-height:56px; padding:0.7rem 1rem; border-radius:16px; border:3px solid ${active ? (act.score > 0 ? "#10b981" : "#f43f5e") : "#cbd5e1"}; background:${active ? (act.score > 0 ? "#d1fae5" : "#ffe4e6") : "#ffffff"}; font-family:var(--font-main); font-weight:800; text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                    <span>${act.text}</span>
+                    <span>${active ? (act.score > 0 ? "+" + act.score : act.score) : "Pilih"}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleP2Action(id, sc) {
+      const idx = labState.p2SelectedActions.indexOf(id);
+      if (idx === -1) {
+        labState.p2SelectedActions.push(id);
+        playSound(sc > 0 ? "benar" : "salah");
+      } else {
+        labState.p2SelectedActions.splice(idx, 1);
+        playSound("click");
+      }
+      renderPertemuanScreen();
+    }
+
+    // --- LAB P3: BUNYI MERAMBAT (GITAR, TELEPON KALENG, TOPLES BEL VAKUM) ---
+    function buildLab3Html() {
+      const strings = [
+        { note: "Do", freq: 261.6, color: "#ef4444" },
+        { note: "Re", freq: 293.7, color: "#f97316" },
+        { note: "Mi", freq: 329.6, color: "#eab308" },
+        { note: "Sol", freq: 392.0, color: "#22c55e" }
+      ];
+      return `
+        <div style="background:#f3e8ff; border-radius:22px; padding:1rem; border:2px solid #d8b4fe; display:grid; gap:1rem;">
+          <!-- 1. Senar Gitar -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>1. Petik Senar Gitar (Getaran Menghasilkan Bunyi):</strong>
+            <div style="display:grid; gap:0.45rem; margin-top:0.5rem;">
+              ${strings.map((s, i) => `
+                <button type="button" onclick="pluckGuitar(${s.freq}, 'str-${i}')"
+                  style="min-height:48px; border-radius:12px; border:2px solid ${s.color}; background:#faf5ff; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:0 1rem; font-family:var(--font-main); font-weight:800;">
+                  <span>🎸 Petik Nada ${s.note}</span>
+                  <span id="str-${i}" style="display:inline-block; width:55%; height:4px; background:${s.color}; border-radius:4px;"></span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- 2. Telepon Kaleng -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>2. Telepon Kaleng (Perambatan Melalui Zat Padat):</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-top:0.5rem;">
+              <button class="btn-glossy ${labState.p3RopeTight ? "btn-purple" : "btn-light"}" onclick="labState.p3RopeTight=true; playSound('benar'); renderPertemuanScreen();">📏 Tali Kencang</button>
+              <button class="btn-glossy ${!labState.p3RopeTight ? "btn-amber" : "btn-light"}" onclick="labState.p3RopeTight=false; playSound('salah'); renderPertemuanScreen();">〰️ Tali Kendur</button>
+              <span style="font-weight:800; color:${labState.p3RopeTight ? "#047857" : "#be123c"};">
+                ${labState.p3RopeTight ? "✅ Getaran suara merambat jelas lewat benang kencang!" : "❌ Benang kendur gagal meneruskan getaran suara!"}
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. Toples Bel & Pompa Udara -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>3. Toples Bel & Pompa Udara (Ruang Hampa):</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin-top:0.5rem;">
+              <button class="btn-glossy btn-rose" ${labState.p3AirPercent <= 0 ? "disabled" : ""} onclick="labState.p3AirPercent=Math.max(0, labState.p3AirPercent-25); playSound('click'); renderPertemuanScreen();">💨 Pompa Udara Keluar (-25%)</button>
+              <button class="btn-glossy btn-sky" onclick="labState.p3AirPercent=100; playSound('click'); renderPertemuanScreen();">🔄 Isi Udara Penuh</button>
+              <button class="btn-glossy btn-amber" onclick="ringVacuumBell()">🔔 Bunyikan Bel (${labState.p3AirPercent}% Udara)</button>
+            </div>
+            <p style="margin:0.5rem 0 0; font-weight:800; color:#334155;">
+              Kadar Udara di Toples: <strong>${labState.p3AirPercent}%</strong> —
+              ${labState.p3AirPercent === 0 ? "🔇 Ruang Hampa! Bel bergetar tetapi TIDAK ADA BUNYI terdengar." : "🔊 Bunyi bel merambat melalui partikel udara."}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function pluckGuitar(freq, elId) {
+      playTone(freq, 0.35, "triangle", 0.25);
+      const el = document.getElementById(elId);
+      if (el) {
+        el.style.transform = "scaleY(3)";
+        setTimeout(() => { if (el) el.style.transform = "scaleY(1)"; }, 220);
+      }
+    }
+
+    function ringVacuumBell() {
+      if (labState.p3AirPercent === 0) {
+        showModal("🔇", "Ruang Hampa Udara!", "Bel di dalam toples tetap tampak bergetar, tetapi tidak ada bunyi yang terdengar karena tidak ada udara sebagai medium perambat!");
+        return;
+      }
+      playTone(880, 0.3, "sine", (labState.p3AirPercent / 100) * 0.28);
+    }
+
+    // --- LAB P4: SIFAT BUNYI (FREKUENSI/VOLUME, GEMA VS GAUNG, PUZZLE TELINGA) ---
+    function buildLab4Html() {
+      const freq = labState.p4Freq;
+      const vol = labState.p4Vol;
+      const cycles = Math.round(freq / 110);
+      const amp = Math.round((vol / 100) * 32) + 4;
+      let pathD = "M 0 45 ";
+      for (let x = 0; x <= 300; x += 5) {
+        const y = 45 + Math.sin((x / 300) * Math.PI * 2 * cycles) * amp;
+        pathD += `L ${x} ${y.toFixed(1)} `;
+      }
+
+      const earParts = ["Daun Telinga", "Gendang Telinga", "Tulang Pendengaran", "Rumah Siput"];
+      const earSlots = [
+        { key: "e1", label: "Urutan 1 (Menangkap gelombang bunyi)", ans: "Daun Telinga" },
+        { key: "e2", label: "Urutan 2 (Selaput tipis ikut bergetar)", ans: "Gendang Telinga" },
+        { key: "e3", label: "Urutan 3 (Meneruskan getaran ke bagian dalam)", ans: "Tulang Pendengaran" },
+        { key: "e4", label: "Urutan 4 (Mengubah getaran jadi sinyal ke otak)", ans: "Rumah Siput" }
+      ];
+
+      return `
+        <div style="background:#eef2ff; border-radius:22px; padding:1rem; border:2px solid #a5b4fc; display:grid; gap:1rem;">
+          <!-- 1. Gelombang Frekuensi & Volume -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>1. Gelombang Bunyi (Frekuensi & Volume):</strong>
+            <div class="grid-2" style="margin-top:0.5rem;">
+              <div>
+                <label style="font-weight:700; font-size:0.92rem;">Frekuensi / Tinggi Nada: ${freq} Hz (${freq > 500 ? "Nada Tinggi" : "Nada Rendah"})</label>
+                <input type="range" min="220" max="880" step="110" value="${freq}" style="width:100%;"
+                  oninput="labState.p4Freq=Number(this.value); playTone(this.value,0.18,'sine',(labState.p4Vol/100)*0.25); renderPertemuanScreen();" />
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:0.92rem;">Volume / Kuat Bunyi: ${vol}%</label>
+                <input type="range" min="10" max="100" step="10" value="${vol}" style="width:100%;"
+                  oninput="labState.p4Vol=Number(this.value); playTone(labState.p4Freq,0.18,'sine',(this.value/100)*0.25); renderPertemuanScreen();" />
+              </div>
+            </div>
+            <svg viewBox="0 0 300 90" style="width:100%; height:85px; background:#0f172a; border-radius:12px; margin-top:0.5rem;">
+              <path d="${pathD}" stroke="#38bdf8" stroke-width="3" fill="none" />
+            </svg>
+          </div>
+
+          <!-- 2. Simulasi Gua Gema vs Gaung -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>2. Simulasi Gua Pemantul (Jarak Dinding):</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-top:0.5rem;">
+              <button class="btn-glossy ${labState.p4WallDist === "dekat" ? "btn-rose" : "btn-light"}" onclick="labState.p4WallDist='dekat'; playSound('salah'); renderPertemuanScreen();">🧱 Dinding Dekat (Gaung)</button>
+              <button class="btn-glossy ${labState.p4WallDist === "jauh" ? "btn-emerald" : "btn-light"}" onclick="labState.p4WallDist='jauh'; playSound('benar'); renderPertemuanScreen();">🏔️ Tebing Jauh (Gema)</button>
+              <span style="font-weight:800; color:#1e293b;">
+                ${labState.p4WallDist === "dekat"
+                  ? "⚠️ Terjadi GAUNG: 'Ha-ha-lo-lo!' (Bunyi pantul bertabrakan dengan bunyi asli)."
+                  : "✅ Terjadi GEMA: 'Halooo... Halooo!' (Bunyi pantul terdengar lengkap setelah bunyi asli)."}
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. Puzzle Urutan Bagian Telinga -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>3. Puzzle Bagian Telinga (Ketuk Bagian lalu Ketuk Urutannya):</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin:0.5rem 0;">
+              ${earParts.map(ep => `
+                <button type="button" onclick="labState.p4SelectedEar='${ep}'; renderPertemuanScreen();"
+                  class="drag-item ${labState.p4SelectedEar === ep ? "selected-touch" : ""}" style="min-height:46px; padding:0.4rem 0.8rem;">
+                  👂 ${ep}
+                </button>
+              `).join("")}
+            </div>
+            <div style="display:grid; gap:0.45rem;">
+              ${earSlots.map(sl => {
+                const val = labState.p4EarPlaced[sl.key];
+                const ok = val === sl.ans;
+                return `
+                  <div class="drop-zone" onclick="if(labState.p4SelectedEar){ labState.p4EarPlaced['${sl.key}']=labState.p4SelectedEar; playSound(labState.p4SelectedEar==='${sl.ans}'?'benar':'salah'); labState.p4SelectedEar=null; renderPertemuanScreen(); }">
+                    <span>${sl.label}</span>
+                    <span style="padding:0.2rem 0.7rem; border-radius:10px; background:${val ? (ok ? "#10b981" : "#f43f5e") : "#e2e8f0"}; color:${val ? "#fff" : "#334155"};">
+                      ${val ? (ok ? "✅ " + val : "❌ " + val) : "Pilih Bagian"}
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- LAB P5: SIFAT CAHAYA (SENTER BENDA, CERMIN TARGET, PENSIL PATAH) ---
+    function buildLab5Html() {
+      const obj = labState.p5Obj;
+      const angle = labState.p5MirrorAngle;
+      const hitTarget = angle === 45;
+
+      return `
+        <div style="background:#fffbeb; border-radius:22px; padding:1rem; border:2px solid #fcd34d; display:grid; gap:1rem;">
+          <!-- 1. Senter & Jenis Benda -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>1. Uji Senter pada Benda Bening, Buram, dan Gelap:</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.5rem 0;">
+              <button class="btn-glossy ${obj === "bening" ? "btn-sky" : "btn-light"}" onclick="labState.p5Obj='bening'; playSound('click'); renderPertemuanScreen();">🪟 Kaca Bening</button>
+              <button class="btn-glossy ${obj === "buram" ? "btn-amber" : "btn-light"}" onclick="labState.p5Obj='buram'; playSound('click'); renderPertemuanScreen();">📄 Kertas Buram</button>
+              <button class="btn-glossy ${obj === "gelap" ? "btn-purple" : "btn-light"}" onclick="labState.p5Obj='gelap'; playSound('click'); renderPertemuanScreen();">🪵 Balok Kayu Gelap</button>
+            </div>
+            <svg viewBox="0 0 500 110" style="width:100%; height:105px; background:#0f172a; border-radius:14px;">
+              <rect x="20" y="42" width="45" height="26" rx="4" fill="#f59e0b" />
+              <!-- Sinar Datang -->
+              <line x1="65" y1="55" x2="230" y2="55" stroke="#fef08a" stroke-width="8" />
+              <!-- Objek Uji -->
+              <rect x="230" y="20" width="16" height="70" fill="${obj === "bening" ? "rgba(186,230,253,0.45)" : obj === "buram" ? "rgba(254,240,138,0.65)" : "#78350f"}" />
+              <!-- Sinar Terusan / Bayangan -->
+              ${obj === "bening"
+                ? `<line x1="246" y1="55" x2="460" y2="55" stroke="#fef08a" stroke-width="8" /><text x="270" y="35" fill="#7dd3fc" font-size="13" font-weight="bold">✅ Cahaya tembus penuh!</text>`
+                : obj === "buram"
+                ? `<line x1="246" y1="55" x2="460" y2="55" stroke="rgba(254,240,138,0.35)" stroke-width="8" /><text x="270" y="35" fill="#fde047" font-size="13" font-weight="bold">⛅ Cahaya tembus sebagian!</text>`
+                : `<rect x="246" y="20" width="214" height="70" fill="rgba(0,0,0,0.65)" /><text x="270" y="60" fill="#fda4af" font-size="13" font-weight="bold">🌑 Cahaya terhalang -> Terbentuk Bayangan!</text>`}
+            </svg>
+          </div>
+
+          <!-- 2. Cermin Pantul ke Target & Pembiasan Pensil -->
+          <div class="grid-2">
+            <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+              <strong>2. Putar Cermin ke Target Bintang (45°):</strong>
+              <input type="range" min="25" max="65" step="5" value="${angle}" style="width:100%; margin:0.4rem 0;"
+                oninput="labState.p5MirrorAngle=Number(this.value); if(this.value==45) playSound('benar'); renderPertemuanScreen();" />
+              <div style="font-weight:800; color:${hitTarget ? "#047857" : "#b45309"};">
+                Sudut Cermin: ${angle}° — ${hitTarget ? "🎯 TEPAT MENGENAI BINTANG!" : "Putar ke 45° agar sinar memantul ke bintang!"}
+              </div>
+            </div>
+
+            <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+              <strong>3. Pembiasan Pensil dalam Gelas Air:</strong>
+              <p style="margin:0.4rem 0 0; font-size:0.95rem;">
+                🥛✏️ Cahaya berbelok saat berpindah dari air ke udara sehingga bagian pensil di dalam air tampak <strong>patah / bengkok</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- LAB P6: PENGLIHATAN (MATA, PANTULAN APEL, PRISMA MEJIKUHIBINIU, LINGKARAN NEWTON) ---
+    function buildLab6Html() {
+      const eyeParts = ["Kornea", "Pupil", "Iris", "Lensa", "Retina", "Saraf Optik"];
+      const eyeZones = [
+        { key: "m1", hint: "Selaput bening depan mata", ans: "Kornea" },
+        { key: "m2", hint: "Lubang pengatur masuknya cahaya", ans: "Pupil" },
+        { key: "m3", hint: "Bagian berwarna di sekitar pupil", ans: "Iris" },
+        { key: "m4", hint: "Memfokuskan cahaya ke retina", ans: "Lensa" },
+        { key: "m5", hint: "Layar penangkap bayangan benda", ans: "Retina" },
+        { key: "m6", hint: "Mengirim sinyal gambar ke otak", ans: "Saraf Optik" }
+      ];
+
+      return `
+        <div style="background:#fff7ed; border-radius:22px; padding:1rem; border:2px solid #fdba74; display:grid; gap:1rem;">
+          <!-- 1. Animasi Cahaya Lampu -> Apel -> Mata -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong>1. Syarat Mata Melihat Benda:</strong>
+              <button class="btn-glossy ${labState.p6LightOn ? "btn-amber" : "btn-light"}" onclick="labState.p6LightOn=!labState.p6LightOn; playSound('click'); renderPertemuanScreen();">
+                ${labState.p6LightOn ? "💡 Matikan Lampu" : "💡 Nyalakan Lampu"}
+              </button>
+            </div>
+            <svg viewBox="0 0 500 115" style="width:100%; height:110px; background:${labState.p6LightOn ? "#fef9c3" : "#0f172a"}; border-radius:14px; margin-top:0.5rem;">
+              <circle cx="250" cy="22" r="14" fill="${labState.p6LightOn ? "#facc15" : "#475569"}" />
+              ${labState.p6LightOn ? `
+                <circle cx="110" cy="75" r="20" fill="#ef4444" />
+                <polyline points="250,36 110,65 390,65" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="6,4" />
+                <ellipse cx="400" cy="65" rx="28" ry="18" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <circle cx="400" cy="65" r="9" fill="#0284c7" />
+                <text x="15" y="106" fill="#0f172a" font-weight="bold" font-size="12">✅ Lampu menyinari apel -> cahaya dipantulkan masuk ke mata!</text>
+              ` : `
+                <text x="15" y="65" fill="#94a3b8" font-weight="bold" font-size="13">🌑 Gelap total! Tanpa pantulan cahaya dari apel, mata tidak bisa melihat.</text>
+              `}
+            </svg>
+          </div>
+
+          <!-- 2. Prisma Pelangi & Lingkaran Newton -->
+          <div class="grid-2">
+            <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+              <strong>2. Prisma Pengurai Cahaya (Me-Ji-Ku-Hi-Bi-Ni-U):</strong>
+              <div style="display:flex; gap:0.25rem; margin-top:0.5rem;">
+                ${["#ef4444","#f97316","#eab308","#22c55e","#3b82f6","#6366f1","#a855f7"].map((c, idx) => `
+                  <span style="flex:1; height:28px; border-radius:8px; background:${c}; color:#fff; font-weight:800; font-size:0.75rem; display:flex; align-items:center; justify-content:center;">
+                    ${["Me","Ji","Ku","Hi","Bi","Ni","U"][idx]}
+                  </span>
+                `).join("")}
+              </div>
+              <p style="margin:0.45rem 0 0; font-size:0.9rem;">Cahaya putih terurai menjadi 7 warna spektrum pelangi!</p>
+            </div>
+
+            <div style="background:#ffffff; padding:0.9rem; border-radius:18px; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+              <div>
+                <strong>3. Lingkaran Newton:</strong>
+                <p style="margin:0.25rem 0 0.5rem; font-size:0.88rem;">Putar cepat 7 warna hingga tampak putih!</p>
+                <button class="btn-glossy btn-sky" style="min-height:46px; padding:0.4rem 0.9rem; font-size:0.9rem;" onclick="labState.p6NewtonSpin=!labState.p6NewtonSpin; playSound('click'); renderPertemuanScreen();">
+                  ${labState.p6NewtonSpin ? "⏹️ Hentikan" : "🔄 Putar Cepat"}
+                </button>
+              </div>
+              <div style="width:74px; height:74px; border-radius:50%; border:3px solid #334155; background:${labState.p6NewtonSpin ? "#f8fafc" : "conic-gradient(#ef4444, #f97316, #eab308, #22c55e, #3b82f6, #6366f1, #a855f7)"}; transition:background 0.3s;"></div>
+            </div>
+          </div>
+
+          <!-- 3. Puzzle Bagian Mata -->
+          <div style="background:#ffffff; padding:0.9rem; border-radius:18px;">
+            <strong>4. Puzzle Bagian Mata (Ketuk Nama Bagian lalu Ketuk Fungsinya):</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.5rem 0;">
+              ${eyeParts.map(ep => `
+                <button type="button" onclick="labState.p6SelectedEye='${ep}'; renderPertemuanScreen();"
+                  class="drag-item ${labState.p6SelectedEye === ep ? "selected-touch" : ""}" style="min-height:44px; padding:0.35rem 0.75rem; font-size:0.92rem;">
+                  👁️ ${ep}
+                </button>
+              `).join("")}
+            </div>
+            <div class="grid-2">
+              ${eyeZones.map(z => {
+                const val = labState.p6EyePlaced[z.key];
+                const ok = val === z.ans;
+                return `
+                  <div class="drop-zone" onclick="if(labState.p6SelectedEye){ labState.p6EyePlaced['${z.key}']=labState.p6SelectedEye; playSound(labState.p6SelectedEye==='${z.ans}'?'benar':'salah'); labState.p6SelectedEye=null; renderPertemuanScreen(); }">
+                    <span style="font-size:0.9rem;">${z.hint}</span>
+                    <span style="padding:0.2rem 0.6rem; border-radius:10px; font-size:0.85rem; background:${val ? (ok ? "#10b981" : "#f43f5e") : "#e2e8f0"}; color:${val ? "#fff" : "#334155"};">
+                      ${val ? (ok ? "✅ " + val : "❌ " + val) : "Pilih"}
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. TAHAP 4: KUIS INTERAKTIF & ASESMEN AKHIR (PROMPT 3B & 3D)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startMeetingQuiz(p, container) {
+      // Acak urutan soal dan acak opsi (Prompt 3B)
+      const randomized = shuffleArray(p.kuis).map(q => {
+        if (q.tipe === "pg") return { ...q, opsiAcak: shuffleArray(q.opsi) };
+        if (q.tipe === "urut") return { ...q, opsiAcak: shuffleArray(q.opsi) };
+        return { ...q, opsiAcak: q.opsi };
+      });
+
+      const initAns = {};
+      randomized.forEach((q, idx) => {
+        initAns[idx] = q.tipe === "urut" ? [...q.opsiAcak] : "";
+      });
+
+      quizState = {
+        isFinal: false,
+        meetingId: p.id,
+        items: randomized,
+        idx: 0,
+        answers: initAns,
+        checked: {},
+        selectedTouchIdx: null,
+        timerSec: 0,
+        timerId: null,
+        finished: false,
+        finalScore: 0
+      };
+
+      renderQuizBody(container);
+    }
+
+    function startFinalAssessment() {
+      const randomized = DATA_MATERI.asesmenAkhir.map(q => {
+        if (q.tipe === "pg" || q.tipe === "urut") return { ...q, opsiAcak: shuffleArray(q.opsi) };
+        return { ...q, opsiAcak: q.opsi };
+      });
+
+      const initAns = {};
+      randomized.forEach((q, idx) => {
+        initAns[idx] = q.tipe === "urut" ? [...q.opsiAcak] : "";
+      });
+
+      quizState = {
+        isFinal: true,
+        meetingId: 0,
+        items: randomized,
+        idx: 0,
+        answers: initAns,
+        checked: {},
+        selectedTouchIdx: null,
+        timerSec: 20 * 60, // Pengatur waktu 20 menit (Prompt 3D)
+        timerId: null,
+        finished: false,
+        finalScore: 0
+      };
+
+      const main = document.getElementById("app-main");
+      main.innerHTML = `<section class="anim-fade" id="final-quiz-wrap"></section>`;
+      renderQuizBody(document.getElementById("final-quiz-wrap"));
+
+      quizState.timerId = setInterval(() => {
+        quizState.timerSec--;
+        const timerEl = document.getElementById("final-timer-lbl");
+        if (timerEl) {
+          const m = String(Math.floor(quizState.timerSec / 60)).padStart(2, "0");
+          const s = String(quizState.timerSec % 60).padStart(2, "0");
+          timerEl.textContent = `⏱️ Sisa Waktu: ${m}:${s}`;
+        }
+        if (quizState.timerSec <= 0) {
+          clearInterval(quizState.timerId);
+          finishQuizSession();
+        }
+      }, 1000);
+    }
+
+    function renderQuizBody(container) {
+      if (!container) return;
+      if (quizState.finished) {
+        renderQuizResultScreen(container);
+        return;
+      }
+
+      const idx = quizState.idx;
+      const total = quizState.items.length;
+      const q = quizState.items[idx];
+      const userAns = quizState.answers[idx];
+      const isChecked = Boolean(quizState.checked[idx]);
+      const isCorrect = isChecked ? evaluateAnswer(q, userAns) : false;
+
+      let inputHtml = "";
+      if (q.tipe === "pg" || q.tipe === "bs") {
+        inputHtml = `
+          <div style="display:grid; gap:0.65rem;">
+            ${q.opsiAcak.map((opt, i) => {
+              const chosen = userAns === opt;
+              return `
+                <button type="button" ${isChecked ? "disabled" : ""}
+                  onclick="quizState.answers[${idx}]='${escapeQuotes(opt)}'; playSound('click'); rerenderActiveQuiz();"
+                  style="min-height:56px; padding:0.75rem 1.1rem; border-radius:18px; border:3px solid ${chosen ? "#0284c7" : "#cbd5e1"}; background:${chosen ? "#e0f2fe" : "#ffffff"}; font-family:var(--font-main); font-weight:800; font-size:1.05rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:0.75rem;">
+                  <span style="width:32px; height:32px; border-radius:50%; background:${chosen ? "#0284c7" : "#e2e8f0"}; color:${chosen ? "#fff" : "#334155"}; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    ${q.tipe === "pg" ? String.fromCharCode(65 + i) : (i + 1)}
+                  </span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.tipe === "urut") {
+        const arr = Array.isArray(userAns) ? userAns : [];
+        inputHtml = `
+          <div style="display:grid; gap:0.55rem;">
+            <p style="margin:0; font-size:0.95rem; font-weight:700; color:#0369a1;">Seret item atau ketuk dua item untuk menukar urutannya (atau pakai tombol ⬆️/⬇️):</p>
+            ${arr.map((txt, i) => {
+              const touchSel = quizState.selectedTouchIdx === i;
+              return `
+                <div draggable="${!isChecked}"
+                  ondragstart="event.dataTransfer.setData('text/plain', ${i})"
+                  ondragover="event.preventDefault()"
+                  ondrop="swapOrderQuiz(${idx}, Number(event.dataTransfer.getData('text/plain')), ${i})"
+                  onclick="if(!${isChecked}) handleTouchOrder(${idx}, ${i})"
+                  class="drag-item ${touchSel ? "selected-touch" : ""}">
+                  <span><strong>${i + 1}.</strong> ${txt}</span>
+                  ${!isChecked ? `
+                    <span style="display:inline-flex; gap:0.35rem;">
+                      <button type="button" class="nav-btn" style="min-height:40px; padding:0.2rem 0.6rem;" ${i === 0 ? "disabled" : ""} onclick="event.stopPropagation(); swapOrderQuiz(${idx}, ${i}, ${i - 1})">⬆️</button>
+                      <button type="button" class="nav-btn" style="min-height:40px; padding:0.2rem 0.6rem;" ${i === arr.length - 1 ? "disabled" : ""} onclick="event.stopPropagation(); swapOrderQuiz(${idx}, ${i}, ${i + 1})">⬇️</button>
+                    </span>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.tipe === "isian") {
+        inputHtml = `
+          <div>
+            <label for="quiz-isian-in" style="font-weight:800; display:block; margin-bottom:0.4rem;">Ketik jawaban singkatmu:</label>
+            <input id="quiz-isian-in" class="input-kid" type="text" ${isChecked ? "disabled" : ""}
+              value="${escapeHtml(userAns)}"
+              oninput="quizState.answers[${idx}]=this.value"
+              placeholder="Ketik jawaban di sini..." />
+          </div>
+        `;
+      }
+
+      // Umpan Balik Langsung Per Soal (Prompt 3B)
+      let feedbackHtml = "";
+      if (isChecked) {
+        const displayKunci = q.tipe === "urut" ? q.kunci.split("|").join(" → ") : q.kunci;
+        feedbackHtml = `
+          <div class="anim-fade" style="background:${isCorrect ? "#d1fae5" : "#ffe4e6"}; border:3px solid ${isCorrect ? "#10b981" : "#f43f5e"}; border-radius:22px; padding:1rem; display:flex; flex-wrap:wrap; align-items:center; gap:1rem;">
+            ${renderAssetImg(isCorrect ? "tirta-jempol.png" : "tirta-sedih.png", isCorrect ? "🎉" : "😢", 76, "anim-bounce")}
+            <div style="flex:1; min-width:220px;">
+              <strong style="font-size:1.15rem; color:${isCorrect ? "#065f46" : "#9f1239"};">
+                ${isCorrect ? "Hebat! Jawabanmu Benar!" : "Ups, Kurang Tepat!"}
+              </strong>
+              ${!isCorrect ? `<p style="margin:0.25rem 0; font-weight:800; color:#881337;">Kunci Jawaban: ${escapeHtml(displayKunci)}</p>` : ""}
+              <p style="margin:0.25rem 0 0; color:#1e293b;">💡 ${q.pembahasan}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const m = String(Math.floor(quizState.timerSec / 60)).padStart(2, "0");
+      const s = String(quizState.timerSec % 60).padStart(2, "0");
+
+      container.innerHTML = `
+        <div class="glossy-card" style="display:grid; gap:1.15rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span style="background:#fef3c7; color:#92400e; padding:0.35rem 1rem; border-radius:999px; font-weight:800;">
+              ${quizState.isFinal ? "🏆 Asesmen Akhir" : "🎯 Kuis Pertemuan " + quizState.meetingId} • Soal ${idx + 1}/${total}
+            </span>
+            ${quizState.isFinal ? `<span id="final-timer-lbl" style="font-weight:800; color:#be123c; background:#ffe4e6; padding:0.35rem 0.9rem; border-radius:999px;">⏱️ Sisa Waktu: ${m}:${s}</span>` : ""}
+            <button class="btn-tts" onclick="speakText('${escapeQuotes(q.soal)}')">🔊 Bacakan Soal</button>
+          </div>
+
+          <h3 style="margin:0; font-size:1.3rem; color:#0f172a;">${q.soal}</h3>
+
+          ${inputHtml}
+          ${feedbackHtml}
+
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; border-top:2px solid #f1f5f9; padding-top:0.9rem;">
+            <button class="btn-glossy btn-light" ${idx === 0 ? "disabled" : ""} onclick="quizState.idx--; rerenderActiveQuiz();">⬅️ Soal Sebelumnya</button>
+            ${!isChecked
+              ? `<button class="btn-glossy btn-amber" onclick="checkCurrentQuizAnswer()">✔️ Periksa Jawaban</button>`
+              : (idx < total - 1
+                  ? `<button class="btn-glossy btn-sky" onclick="quizState.idx++; rerenderActiveQuiz();">Soal Berikutnya ➡️</button>`
+                  : `<button class="btn-glossy btn-emerald" onclick="finishQuizSession()">🏁 Lihat Hasil Akhir</button>`
+                )
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function rerenderActiveQuiz() {
+      const target = quizState.isFinal
+        ? document.getElementById("final-quiz-wrap")
+        : document.getElementById("meeting-stage-body");
+      renderQuizBody(target);
+    }
+
+    function swapOrderQuiz(qIdx, fromIdx, toIdx) {
+      const arr = [...quizState.answers[qIdx]];
+      if (toIdx < 0 || toIdx >= arr.length) return;
+      [arr[fromIdx], arr[toIdx]] = [arr[toIdx], arr[fromIdx]];
+      quizState.answers[qIdx] = arr;
+      quizState.selectedTouchIdx = null;
+      playSound("click");
+      rerenderActiveQuiz();
+    }
+
+    function handleTouchOrder(qIdx, idx) {
+      if (quizState.selectedTouchIdx === null) {
+        quizState.selectedTouchIdx = idx;
+        playSound("click");
+        rerenderActiveQuiz();
+      } else if (quizState.selectedTouchIdx === idx) {
+        quizState.selectedTouchIdx = null;
+        rerenderActiveQuiz();
+      } else {
+        swapOrderQuiz(qIdx, quizState.selectedTouchIdx, idx);
+      }
+    }
+
+    function evaluateAnswer(q, ans) {
+      if (q.tipe === "urut") {
+        return Array.isArray(ans) && ans.join("|") === q.kunci;
+      }
+      if (q.tipe === "isian") {
+        // Pencocokan tanpa memperhatikan huruf besar/kecil dan spasi (Prompt 3B)
+        const cleanUser = String(ans || "").toLowerCase().replace(/\s+/g, "");
+        const cleanKey = String(q.kunci || "").toLowerCase().replace(/\s+/g, "");
+        return cleanUser === cleanKey;
+      }
+      return ans === q.kunci;
+    }
+
+    function checkCurrentQuizAnswer() {
+      const idx = quizState.idx;
+      const q = quizState.items[idx];
+      const ans = quizState.answers[idx];
+
+      if (q.tipe !== "urut" && (!ans || !String(ans).trim())) {
+        playSound("salah");
+        showModal("✏️", "Pilih / Isi Jawaban Dulu", "Kamu belum memilih atau mengetik jawaban untuk soal ini.");
+        return;
+      }
+
+      quizState.checked[idx] = true;
+      const ok = evaluateAnswer(q, ans);
+      playSound(ok ? "benar" : "salah");
+      rerenderActiveQuiz();
+    }
+
+    function finishQuizSession() {
+      clearInterval(quizState.timerId);
+      let correct = 0;
+      const perMateriCorrect = { "Siklus Air": 0, "Bunyi": 0, "Cahaya": 0 };
+      const perMateriTotal = { "Siklus Air": 0, "Bunyi": 0, "Cahaya": 0 };
+
+      quizState.items.forEach((q, i) => {
+        const ok = evaluateAnswer(q, quizState.answers[i]);
+        if (ok) correct++;
+        if (quizState.isFinal && q.materi) {
+          perMateriTotal[q.materi]++;
+          if (ok) perMateriCorrect[q.materi]++;
+        }
+      });
+
+      const score = Math.round((correct / quizState.items.length) * 100);
+      quizState.finalScore = score;
+      quizState.finished = true;
+
+      if (quizState.isFinal) {
+        const perMateriScore = {
+          "Siklus Air": Math.round((perMateriCorrect["Siklus Air"] / (perMateriTotal["Siklus Air"] || 1)) * 100),
+          "Bunyi": Math.round((perMateriCorrect["Bunyi"] / (perMateriTotal["Bunyi"] || 1)) * 100),
+          "Cahaya": Math.round((perMateriCorrect["Cahaya"] / (perMateriTotal["Cahaya"] || 1)) * 100)
+        };
+        const tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        state.finalResult = { total: score, perMateri: perMateriScore, date: tgl };
+        addXP(score);
+      } else {
+        const mId = quizState.meetingId;
+        const prevBest = state.scores[mId] || 0;
+        if (score > prevBest) {
+          addXP(score - prevBest); // Nilai kuis x 1 XP (Prompt 3D)
+          state.scores[mId] = score;
+        } else if (state.scores[mId] === null) {
+          state.scores[mId] = score;
+        }
+      }
+      saveState();
+      playSound(score >= 70 ? "lencana" : "salah");
+      rerenderActiveQuiz();
+    }
+
+    function renderQuizResultScreen(container) {
+      const sc = quizState.finalScore;
+      const pass = sc >= 70;
+      const stars = getStars(sc);
+
+      if (quizState.isFinal) {
+        const pm = state.finalResult.perMateri;
+        container.innerHTML = `
+          <div class="glossy-card anim-fade" style="text-align:center; display:grid; gap:1.25rem;">
+            ${renderAssetImg(pass ? "tirta-piala.png" : "tirta-sedih.png", pass ? "🏆" : "💪", 120, "anim-bounce")}
+            <h2 style="margin:0; font-size:2rem; color:#0c4a6e;">Hasil Asesmen Akhir: ${sc}</h2>
+            <div class="grid-3">
+              <div style="background:#e0f2fe; padding:1rem; border-radius:18px;">
+                <strong>💧 Siklus Air</strong>
+                <div style="font-size:1.6rem; font-weight:800; color:#0284c7;">${pm["Siklus Air"]}</div>
+              </div>
+              <div style="background:#f3e8ff; padding:1rem; border-radius:18px;">
+                <strong>🦇 Bunyi</strong>
+                <div style="font-size:1.6rem; font-weight:800; color:#7c3aed;">${pm["Bunyi"]}</div>
+              </div>
+              <div style="background:#fef3c7; padding:1rem; border-radius:18px;">
+                <strong>✨ Cahaya</strong>
+                <div style="font-size:1.6rem; font-weight:800; color:#d97706;">${pm["Cahaya"]}</div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+              <button class="btn-glossy btn-light" onclick="navigate('asesmen')">🔄 Ulangi Asesmen</button>
+              <button class="btn-glossy btn-emerald" onclick="navigate('laporan')">📜 Lihat & Cetak Sertifikat</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="glossy-card anim-fade" style="text-align:center; display:grid; gap:1.15rem;">
+          ${renderAssetImg(sc === 100 ? "tirta-piala.png" : pass ? "tirta-jempol.png" : "tirta-sedih.png", pass ? "🎉" : "😢", 115, "anim-bounce")}
+          <h2 style="margin:0; font-size:2rem; color:#0f172a;">Skor Kuis Kamu: ${sc}</h2>
+          <div style="font-size:2.2rem;">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+          <p style="margin:0 auto; max-width:520px; font-size:1.08rem; color:#334155;">
+            ${pass
+              ? "Luar biasa! Kamu berhasil menuntaskan kuis ini. Yuk isi Refleksi singkat untuk mengklaim Lencanamu!"
+              : "Nilai minimal tuntas adalah 70. Ayo pelajari kembali kartu konsep agar pemahamanmu makin mantap, lalu coba kuis lagi!"}
+          </p>
+          <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
+            ${pass
+              ? `<button class="btn-glossy btn-emerald" onclick="setMeetingStep(5)">✍️ Lanjut ke Tahap Refleksi ➡️</button>`
+              : `<button class="btn-glossy btn-sky" onclick="conceptIndex=0; setMeetingStep(2)">📖 Ulangi Jelajah Konsep</button>
+                 <button class="btn-glossy btn-amber" onclick="setMeetingStep(4)">🔄 Ulangi Kuis</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. TAHAP 5: REFLEKSI & TAHAP 6: LENCANA + KONFETI (PROMPT 3B)
+    // =========================================================================
+    function renderStage5Refleksi(p, container) {
+      const ref = state.meetingProgress[p.id].reflection || { ans: ["", "", ""], mood: "😊" };
+      const emojis = [
+        { em: "🤩", lbl: "Sangat Senang" },
+        { em: "😊", lbl: "Paham & Seru" },
+        { em: "🤔", lbl: "Masih Penasaran" },
+        { em: "😅", lbl: "Perlu Belajar Lagi" }
+      ];
+
+      container.innerHTML = `
+        <div class="glossy-card" style="display:grid; gap:1.15rem;">
+          <h3 style="margin:0; font-size:1.45rem; color:#0c4a6e;">✍️ Jurnal Refleksi & Perasaan Belajar</h3>
+
+          <div>
+            <span style="font-weight:800; display:block; margin-bottom:0.5rem;">Bagaimana perasaanmu setelah belajar materi ini?</span>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              ${emojis.map(item => `
+                <button type="button" onclick="state.meetingProgress[${p.id}].reflection.mood='${item.em}'; playSound('click'); renderPertemuanScreen();"
+                  style="min-height:56px; padding:0.5rem 1rem; border-radius:18px; border:3px solid ${ref.mood === item.em ? "#0284c7" : "#cbd5e1"}; background:${ref.mood === item.em ? "#e0f2fe" : "#ffffff"}; font-family:var(--font-main); font-weight:800; cursor:pointer;">
+                  <span style="font-size:1.4rem;">${item.em}</span> ${item.lbl}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          ${p.refleksi.map((qText, i) => `
+            <div>
+              <label for="ref-q-${i}" style="font-weight:800; display:block; margin-bottom:0.35rem;">${i + 1}. ${qText}</label>
+              <textarea id="ref-q-${i}" class="input-kid" rows="2" placeholder="Tuliskan jawaban refleksimu...">${escapeHtml(ref.ans[i] || "")}</textarea>
+            </div>
+          `).join("")}
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn-glossy btn-amber" onclick="submitReflection(${p.id})">🏅 Simpan Refleksi (+15 XP) & Buka Lencana ➡️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitReflection(id) {
+      const a0 = document.getElementById("ref-q-0").value.trim();
+      const a1 = document.getElementById("ref-q-1").value.trim();
+      const a2 = document.getElementById("ref-q-2").value.trim();
+      if (!a0 || !a1 || !a2) {
+        playSound("salah");
+        showModal("✍️", "Lengkapi Jurnal Refleksi", "Jawab ketiga pertanyaan refleksi di atas terlebih dahulu ya!");
+        return;
+      }
+      const hadBefore = Boolean(state.meetingProgress[id].reflection.ans[0]);
+      state.meetingProgress[id].reflection.ans = [a0, a1, a2];
+      if (!hadBefore) addXP(15); // +15 XP refleksi (Prompt 3D)
+
+      if ((state.scores[id] || 0) >= 70 && !state.badges.includes(id)) {
+        state.badges.push(id);
+      }
+      saveState();
+      setMeetingStep(6);
+    }
+
+    function renderStage6Lencana(p, container) {
+      const earned = state.badges.includes(p.id);
+      if (earned) {
+        playSound("lencana");
+        launchConfetti();
+      }
+
+      container.innerHTML = `
+        <div class="glossy-card anim-fade" style="text-align:center; padding:2rem 1.5rem; display:grid; gap:1.15rem;">
+          ${earned ? `
+            <div class="anim-badge-spin" style="margin:0 auto;">
+              ${renderAssetImg(p.lencana.ikon, p.lencana.emoji, 140)}
+            </div>
+            <span style="display:inline-block; margin:0 auto; background:#fef3c7; color:#92400e; padding:0.35rem 1rem; border-radius:999px; font-weight:800;">
+              🎉 LENCANA BARU BERHASIL DIRAIH!
+            </span>
+            <h2 style="margin:0; font-size:2rem; color:#0c4a6e;">${p.lencana.nama}</h2>
+            <p style="margin:0 auto; max-width:500px; font-size:1.08rem; color:#334155;">
+              Selamat, <strong>${escapeHtml(state.student.name)}</strong>! Lencana ini sudah tersimpan di Lemari Lencanamu, dan pulau berikutnya di Peta Petualangan telah terbuka!
+            </p>
+            <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
+              <button class="btn-glossy btn-sky" onclick="navigate('peta')">🗺️ Kembali ke Peta Petualangan</button>
+              <button class="btn-glossy btn-amber" onclick="navigate('profil')">🏅 Lihat Lemari Lencana</button>
+            </div>
+          ` : `
+            <div style="font-size:3.5rem;">🔒</div>
+            <h3 style="margin:0;">Lencana Belum Terbuka</h3>
+            <p>Selesaikan Kuis Pertemuan ${p.id} dengan skor minimal <strong>70</strong> untuk membuka lencana ini.</p>
+            <button class="btn-glossy btn-sky" style="margin:0 auto;" onclick="setMeetingStep(4)">🎯 Kerjakan Kuis Sekarang</button>
+          `}
+        </div>
+      `;
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 85 }).map(() => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 10 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        c: ["#f43f5e", "#facc15", "#38bdf8", "#34d399", "#a855f7"][Math.floor(Math.random() * 5)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4
+      }));
+
+      let frames = 0;
+      function draw() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+        });
+        if (frames < 140) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 13. LAYAR (D) PROFIL & LEMARI LENCANA + (E) LAPORAN & SERTIFIKAT (PROMPT 3D)
+    // =========================================================================
+    function renderProfil() {
+      const lvl = getStudentLevel(state.xp);
+      const avFile = state.student.avatar === "gema" ? "maskot-gema.png" : state.student.avatar === "sinar" ? "maskot-sinar.png" : "tirta-melambai.png";
+      const avEmoji = state.student.avatar === "gema" ? "🦇" : state.student.avatar === "sinar" ? "✨" : "💧";
+
+      return `
+        <section class="anim-fade" style="display:grid; gap:1.25rem;">
+          <div class="glossy-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="display:flex; align-items:center; gap:1rem;">
+              ${renderAssetImg(avFile, avEmoji, 96, "anim-bounce")}
+              <div>
+                <span style="background:#e0f2fe; color:#0369a1; padding:0.25rem 0.85rem; border-radius:999px; font-weight:800; font-size:0.88rem;">PASPOR ILMUWAN CILIK</span>
+                <h2 style="margin:0.25rem 0 0; font-size:1.7rem;">${escapeHtml(state.student.name)}</h2>
+                <p style="margin:0.2rem 0 0; font-weight:700; color:#475569;">Kelas ${escapeHtml(state.student.className)} • No. Absen ${escapeHtml(state.student.absen)}</p>
+              </div>
+            </div>
+            <div style="background:#fef3c7; border:3px solid #fcd34d; border-radius:20px; padding:0.85rem 1.25rem; text-align:center;">
+              <div style="font-size:0.88rem; font-weight:800; color:#92400e;">PANGKAT SAAT INI</div>
+              <div style="font-size:1.35rem; font-weight:800; color:#b45309;">${lvl.icon} ${lvl.title}</div>
+              <div style="font-size:0.95rem; font-weight:800; color:#78350f;">Total XP: ${state.xp} / ${lvl.next}</div>
+            </div>
+          </div>
+
+          <!-- Lemari Lencana 3D -->
+          <div class="glossy-card">
+            <h3 style="margin:0 0 1rem; font-size:1.45rem; color:#0c4a6e;">🏅 Lemari Lencana Penjelajah (${state.badges.length}/6 Terkumpul)</h3>
+            <div class="grid-3">
+              ${DATA_MATERI.pertemuan.map(p => {
+                const owned = state.badges.includes(p.id);
+                return `
+                  <div style="border-radius:22px; border:3px solid ${owned ? "#fbbf24" : "#cbd5e1"}; background:${owned ? "#fffbeb" : "#f8fafc"}; padding:1rem; text-align:center; opacity:${owned ? "1" : "0.6"};">
+                    <div style="margin-bottom:0.5rem;">
+                      ${owned ? renderAssetImg(p.lencana.ikon, p.lencana.emoji, 82) : renderAssetImg("ui-gembok.png", "🔒", 64)}
+                    </div>
+                    <div style="font-size:0.85rem; font-weight:800; color:#0369a1;">Pulau ${p.id}</div>
+                    <h4 style="margin:0.2rem 0; font-size:1.15rem;">${p.lencana.nama}</h4>
+                    <span style="font-size:0.88rem; font-weight:800; color:${owned ? "#047857" : "#64748b"};">${owned ? "✅ Berhasil Diraih" : "Belum Terbuka"}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLaporan() {
+      const fr = state.finalResult;
+      return `
+        <section class="anim-fade" style="display:grid; gap:1.25rem;">
+          <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <h2 style="margin:0; font-size:1.6rem;">📊 Laporan Hasil Belajar & Sertifikat</h2>
+            <button class="btn-glossy btn-emerald" onclick="window.print()">🖨️ Cetak Laporan / Sertifikat</button>
+          </div>
+
+          <!-- Rekap Nilai Per Pertemuan -->
+          <div class="glossy-card">
+            <h3 style="margin:0 0 0.75rem;">Rekap Capaian Pertemuan 1–6</h3>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; text-align:left;">
+                <thead>
+                  <tr style="background:#e0f2fe; color:#0c4a6e;">
+                    <th style="padding:0.75rem; border-radius:12px 0 0 12px;">Pertemuan</th>
+                    <th style="padding:0.75rem;">Nilai Kuis</th>
+                    <th style="padding:0.75rem;">Bintang</th>
+                    <th style="padding:0.75rem; border-radius:0 12px 12px 0;">Kesimpulan Lab & Refleksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${DATA_MATERI.pertemuan.map(p => {
+                    const sc = state.scores[p.id];
+                    const stars = getStars(sc);
+                    const prog = state.meetingProgress[p.id] || {};
+                    return `
+                      <tr style="border-bottom:2px solid #f1f5f9;">
+                        <td style="padding:0.75rem; font-weight:800;">P${p.id}: ${p.judul}</td>
+                        <td style="padding:0.75rem; font-weight:800; color:${sc >= 70 ? "#047857" : "#64748b"};">${sc !== null ? sc : "-"}</td>
+                        <td style="padding:0.75rem;">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</td>
+                        <td style="padding:0.75rem; font-size:0.92rem;">${escapeHtml(prog.labConclusion || "-")}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sertifikat Kelulusan Siap Cetak (Prompt 3D) -->
+          <div class="glossy-card print-sheet" style="background:linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #e0f2fe 100%); border:6px double #0284c7; text-align:center; padding:2rem;">
+            <div style="display:flex; justify-content:center; gap:1rem; margin-bottom:0.5rem;">
+              ${renderAssetImg("ui-piala.png", "🏆", 68)}
+            </div>
+            <h2 style="margin:0; font-size:1.85rem; color:#0c4a6e; letter-spacing:0.03em;">SERTIFIKAT PENYELESAIAN</h2>
+            <p style="margin:0.25rem 0 1rem; font-weight:800; color:#0369a1;">PETUALANGAN SAINS TIRTA — IPAS KELAS 5 SD</p>
+            <p style="margin:0; font-size:1.05rem;">Diberikan dengan bangga kepada:</p>
+            <h3 style="margin:0.4rem 0; font-size:2rem; color:#b45309; text-decoration:underline;">${escapeHtml(state.student.name)}</h3>
+            <p style="margin:0 0 1rem; font-weight:700;">Kelas ${escapeHtml(state.student.className)} • No. Absen ${escapeHtml(state.student.absen)} • Pangkat: ${getStudentLevel(state.xp).title}</p>
+
+            ${fr ? `
+              <div style="display:inline-block; background:#ffffff; border:2px solid #bae6fd; border-radius:18px; padding:0.75rem 1.5rem; margin-bottom:1.25rem;">
+                <strong>Nilai Asesmen Akhir: ${fr.total}</strong>
+                <div style="font-size:0.92rem; color:#334155;">
+                  Siklus Air: <strong>${fr.perMateri["Siklus Air"]}</strong> |
+                  Bunyi: <strong>${fr.perMateri["Bunyi"]}</strong> |
+                  Cahaya: <strong>${fr.perMateri["Cahaya"]}</strong>
+                </div>
+              </div>
+            ` : `<p style="color:#be123c; font-weight:800;">(Selesaikan Asesmen Akhir untuk menampilkan nilai kelulusan resmi pada sertifikat)</p>`}
+
+            <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:1.5rem; margin-top:1.5rem;">
+              <div>
+                <div style="font-size:0.95rem;">Tanggal Penyelesaian</div>
+                <div style="font-weight:800; margin-top:1.5rem;">${fr ? fr.date : new Date().toLocaleDateString("id-ID")}</div>
+              </div>
+              <div>
+                <div style="font-size:0.95rem;">Guru Kelas 5 SD</div>
+                <div style="font-weight:800; margin-top:1.5rem; border-top:2px solid #0f172a; padding-top:0.25rem;">${escapeHtml(state.teacherName)}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 14. LAYAR (F) MENU GURU (PIN: 1234)
+    // =========================================================================
+    function openTeacherLogin() {
+      playSound("click");
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-err").textContent = "";
+      document.getElementById("teacher-modal").classList.add("open");
+    }
+
+    function closeTeacherLogin() {
+      document.getElementById("teacher-modal").classList.remove("open");
+    }
+
+    function submitTeacherPin() {
+      const val = document.getElementById("pin-input").value.trim();
+      if (val === "1234") {
+        closeTeacherLogin();
+        navigate("guru");
+      } else {
+        playSound("salah");
+        document.getElementById("pin-err").textContent = "PIN salah! Gunakan PIN: 1234";
+      }
+    }
+
+    function renderMenuGuru() {
+      return `
+        <section class="anim-fade" style="display:grid; gap:1.25rem;">
+          <div class="glossy-card" style="display:grid; gap:1rem;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h2 style="margin:0;">👩‍🏫 Dashboard Pendidik & Kontrol Kelas</h2>
+              <button class="btn-glossy btn-sky" onclick="navigate('peta')">Kembali ke Mode Siswa</button>
+            </div>
+
+            <div>
+              <label for="teacher-name-in" style="font-weight:800; display:block; margin-bottom:0.35rem;">Nama Guru pada Sertifikat Kelulusan:</label>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <input id="teacher-name-in" class="input-kid" style="max-width:380px;" type="text" value="${escapeHtml(state.teacherName)}" />
+                <button class="btn-glossy btn-emerald" onclick="state.teacherName=document.getElementById('teacher-name-in').value.trim()||'Guru Kelas 5'; saveState(); playSound('benar'); showModal('✅','Tersimpan','Nama guru pada sertifikat berhasil diperbarui.');">Simpan Nama</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div style="background:#f3e8ff; border:2px solid #c084fc; border-radius:20px; padding:1rem;">
+                <h3 style="margin:0 0 0.4rem;">🔓 Mode Pratinjau Kelas</h3>
+                <p style="margin:0 0 0.75rem; font-size:0.95rem;">Buka semua Pulau 1–6 dan Asesmen Akhir secara langsung untuk demonstrasi guru.</p>
+                <button class="btn-glossy btn-purple" onclick="state.unlockedAll=!state.unlockedAll; saveState(); playSound('benar'); navigate('guru', false);">
+                  ${state.unlockedAll ? "✅ Semua Pulau Terbuka (Matikan)" : "🔓 Buka Semua Pulau Sekarang"}
+                </button>
+              </div>
+
+              <div style="background:#ffe4e6; border:2px solid #fb7185; border-radius:20px; padding:1rem;">
+                <h3 style="margin:0 0 0.4rem;">🔄 Reset Data Perangkat</h3>
+                <p style="margin:0 0 0.75rem; font-size:0.95rem;">Hapus seluruh skor, XP, lencana, dan data siswa untuk memulai sesi baru.</p>
+                <button class="btn-glossy btn-rose" onclick="confirmResetAll()">🗑️ Reset Semua Data</button>
+              </div>
+            </div>
+
+            <!-- Kunci Jawaban & Tujuan Pembelajaran -->
+            <div>
+              <h3 style="margin:0.5rem 0;">📚 Tujuan Pembelajaran & Kunci Jawaban</h3>
+              <div style="display:grid; gap:0.65rem;">
+                ${DATA_MATERI.pertemuan.map(p => `
+                  <details style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:0.75rem 1rem;">
+                    <summary style="font-weight:800; cursor:pointer;">Pertemuan ${p.id}: ${p.judul} (Klik untuk Kunci Jawaban)</summary>
+                    <ol style="margin:0.5rem 0 0; padding-left:1.25rem; font-size:0.92rem;">
+                      ${p.kuis.map(q => `<li><strong>${escapeHtml(q.kunci)}</strong> — <em>${escapeHtml(q.pembahasan)}</em></li>`).join("")}
+                    </ol>
+                  </details>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function confirmResetAll() {
+      showModal(
+        "⚠️",
+        "Konfirmasi Reset Data",
+        "Seluruh data siswa, skor kuis, XP, dan lencana pada browser ini akan dihapus. Lanjutkan?",
+        `<button class="btn-glossy btn-light" onclick="closeModal()">Batal</button>
+         <button class="btn-glossy btn-rose" onclick="state=JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); closeModal(); playSound('benar'); navigate('splash');">Ya, Reset Sekarang</button>`
+      );
+    }
+
+    // =========================================================================
+    // 15. MODAL & UTILITAS KEAMANAN
+    // =========================================================================
+    function showModal(emoji, title, msg, customBtnsHtml = "") {
+      document.getElementById("modal-emoji").textContent = emoji;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-msg").textContent = msg;
+      document.getElementById("modal-btns").innerHTML = customBtnsHtml ||
+        `<button class="btn-glossy btn-sky" onclick="closeModal()">Siap, Mengerti!</button>`;
+      document.getElementById("app-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("app-modal").classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeQuotes(str) {
+      return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.onload = function () {
+      navigate("splash", false);
+    };
+  </script>
+</body>
+</html>
